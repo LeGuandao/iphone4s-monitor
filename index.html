@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>AI 额度监控</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="AI 额度">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" type="image/png" href="/icon.png">
+<style type="text/css">
+/* =====================================================================
+   BASE & 3-SLIDE SWIPE SHELL (100% iOS 6.1.3 WebKit 536.26 Safe)
+   No Grid / No Flexbox / No gap / No backdrop-filter / No CSS vars
+   ===================================================================== */
+* {
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #000000;
+}
+.track {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  -webkit-transform: translate3d(0px, 0px, 0px);
+  transform: translate3d(0px, 0px, 0px);
+}
+.track.is-anim {
+  -webkit-transition: -webkit-transform 0.28s ease-out;
+  transition: transform 0.28s ease-out;
+}
+.slide {
+  float: left;
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+.slide-bg-a {
+  background-color: #161614;
+}
+.slide-bg-b {
+  background-color: #26292e;
+}
+.slide-bg-c {
+  background-color: #000000;
+}
+
+/* Exact 480x300 iPhone 4s landscape design frame inside each slide */
+.screen-4s {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 480px;
+  height: 300px;
+  overflow: hidden;
+  -webkit-transform-origin: 0 0;
+  transform-origin: 0 0;
+}
+
+/* Subtle portrait helper shown only on narrow portrait screens (< 450px wide) */
+.portrait-hint {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  text-align: center;
+  font-family: Menlo, "Courier New", monospace;
+  font-size: 10px;
+  color: #7a7a7a;
+  letter-spacing: 0.5px;
+}
+
+/* =====================================================================
+   CONCEPT A: BRAUN / DIETER RAMS PHYSICAL TELEMETRY INSTRUMENT
+   ===================================================================== */
+.concept-a {
+  background-color: #161614;
+  color: #ECE7DA;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  -webkit-box-shadow: inset 0 0 0 1px #2A2925;
+  box-shadow: inset 0 0 0 1px #2A2925;
+}
+.concept-a .a-mono {
+  font-family: Menlo, "Courier New", monospace;
+}
+
+/* Top machined instrument bezel strip: 24px */
+.concept-a .a-topbar {
+  height: 24px;
+  line-height: 23px;
+  background-color: #1C1C19;
+  border-bottom: 1px solid #302F2A;
+  padding: 0 8px;
+  overflow: hidden;
+}
+.concept-a .a-brand {
+  float: left;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  color: #B9B3A4;
+}
+.concept-a .a-brand b {
+  color: #ECE7DA;
+  font-weight: bold;
+}
+.concept-a .a-led {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  -webkit-border-radius: 3px;
+  border-radius: 3px;
+  background-color: #4ADE80;
+  -webkit-box-shadow: 0 0 5px rgba(74, 222, 128, 0.75);
+  box-shadow: 0 0 5px rgba(74, 222, 128, 0.75);
+  vertical-align: middle;
+  margin-right: 6px;
+  margin-top: -1px;
+}
+.concept-a .a-led.led-warn {
+  background-color: #FF4F00;
+  -webkit-box-shadow: 0 0 5px rgba(255, 79, 0, 0.8);
+  box-shadow: 0 0 5px rgba(255, 79, 0, 0.8);
+}
+.concept-a .a-led.led-err {
+  background-color: #EF4444;
+  -webkit-box-shadow: 0 0 5px rgba(239, 68, 68, 0.85);
+  box-shadow: 0 0 5px rgba(239, 68, 68, 0.85);
+}
+.concept-a .a-top-right {
+  float: right;
+  font-size: 9px;
+  color: #8E8A7E;
+}
+.concept-a .a-sw-grp {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: middle;
+  font-size: 0;
+  line-height: 14px;
+}
+.concept-a .a-sw-pip {
+  display: inline-block;
+  height: 14px;
+  line-height: 12px;
+  padding: 0 4px;
+  margin-right: 2px;
+  border: 1px solid #302F2A;
+  background-color: #181815;
+  color: #6E6A60;
+  font-size: 7.5px;
+  font-weight: bold;
+  vertical-align: top;
+  cursor: pointer;
+}
+.concept-a .a-sw-pip:last-child {
+  margin-right: 0;
+}
+.concept-a .a-sw-pip.is-on {
+  border-color: #FF4F00;
+  background-color: #2A1B14;
+  color: #ECE7DA;
+}
+.concept-a .a-top-time {
+  display: inline-block;
+  margin-right: 7px;
+  letter-spacing: 0.4px;
+}
+.concept-a .a-sync-key {
+  display: inline-block;
+  height: 15px;
+  line-height: 13px;
+  padding: 0 6px;
+  background-color: #24231F;
+  border: 1px solid #3D3B35;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  color: #ECE7DA;
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 0.7px;
+  vertical-align: middle;
+  margin-top: -1px;
+  cursor: pointer;
+}
+.concept-a .a-sync-key:active {
+  background-color: #35332D;
+}
+.concept-a .a-sync-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  -webkit-border-radius: 2px;
+  border-radius: 2px;
+  background-color: #FF4F00;
+  vertical-align: middle;
+  margin-right: 4px;
+  margin-top: -1px;
+}
+
+/* Main asymmetric split: height 276px (24 + 276 = 300) */
+.concept-a .a-body {
+  width: 480px;
+  height: 276px;
+  overflow: hidden;
+}
+
+/* Left Zone: 202px (42.1%) */
+.concept-a .a-left {
+  float: left;
+  width: 202px;
+  height: 276px;
+  border-right: 1px solid #302F2A;
+  background-color: #161614;
+}
+.concept-a .a-sec-hdr {
+  height: 17px;
+  line-height: 16px;
+  padding: 0 9px;
+  border-bottom: 1px solid #262521;
+  background-color: #1A1A17;
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #8A867A;
+  overflow: hidden;
+}
+.concept-a .a-sec-hdr .a-r {
+  float: right;
+  color: #6B685E;
+  font-weight: normal;
+}
+
+/* Antigravity Channel: 147px */
+.concept-a .a-ch-agy {
+  height: 147px;
+  border-bottom: 1px solid #302F2A;
+  overflow: hidden;
+}
+.concept-a .a-ch-pad {
+  padding: 6px 9px 5px 9px;
+}
+.concept-a .a-primary-dial {
+  margin-bottom: 6px;
+}
+.concept-a .a-row-line {
+  overflow: hidden;
+  line-height: 1;
+}
+.concept-a .a-big-pct {
+  float: left;
+  font-size: 25px;
+  font-weight: bold;
+  letter-spacing: -0.8px;
+  color: #ECE7DA;
+  line-height: 24px;
+}
+.concept-a .a-big-pct span {
+  font-size: 12px;
+  font-weight: normal;
+  color: #9C978B;
+  margin-left: 1px;
+}
+.concept-a .a-big-pct.is-alert {
+  color: #FF4F00;
+}
+.concept-a .a-big-pct.is-alert span {
+  color: #D45822;
+}
+.concept-a .a-dial-meta {
+  float: right;
+  text-align: right;
+  padding-top: 2px;
+}
+.concept-a .a-dial-name {
+  font-size: 9px;
+  font-weight: bold;
+  color: #D2CCB9;
+  letter-spacing: 0.4px;
+  line-height: 11px;
+}
+.concept-a .a-dial-name.is-alert {
+  color: #FF4F00;
+}
+.concept-a .a-dial-reset {
+  font-size: 8px;
+  color: #7D796E;
+  line-height: 11px;
+}
+
+/* Mechanical Segmented Louver Bar */
+.concept-a .a-segbar {
+  margin-top: 4px;
+  height: 8px;
+  font-size: 0;
+  line-height: 0;
+  white-space: nowrap;
+}
+.concept-a .a-segbar-sm {
+  margin-top: 3px;
+  height: 5px;
+}
+.concept-a .a-seg {
+  display: inline-block;
+  width: 10px;
+  height: 100%;
+  margin-right: 3px;
+  background-color: #252420;
+  border-top: 1px solid #1E1D19;
+}
+.concept-a .a-seg:last-child {
+  margin-right: 0;
+}
+.concept-a .a-seg.on-ivory {
+  background-color: #E2DCCB;
+  border-top-color: #F5F0E3;
+}
+.concept-a .a-seg.on-orange {
+  background-color: #FF4F00;
+  border-top-color: #FF783B;
+}
+.concept-a .a-seg.on-green {
+  background-color: #4ADE80;
+  border-top-color: #86EFAC;
+}
+.concept-a .a-seg.on-ochre {
+  background-color: #D4A24C;
+  border-top-color: #E8C076;
+}
+
+.concept-a .a-sub-gauge {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid #24231F;
+}
+.concept-a .a-sub-label {
+  float: left;
+  font-size: 8.5px;
+  color: #ACA79A;
+  letter-spacing: 0.3px;
+}
+.concept-a .a-sub-val {
+  float: right;
+  font-size: 9.5px;
+  font-weight: bold;
+  color: #ECE7DA;
+}
+.concept-a .a-sub-val em {
+  font-style: normal;
+  font-weight: normal;
+  font-size: 8px;
+  color: #7D796E;
+  margin-left: 3px;
+}
+.concept-a .a-pill-ok {
+  color: #4ADE80;
+}
+.concept-a .a-pill-warn {
+  color: #FF4F00;
+}
+
+/* OpenCode Go Channel: 129px */
+.concept-a .a-ch-oc {
+  height: 129px;
+  overflow: hidden;
+}
+.concept-a .a-dual-row {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px solid #24231F;
+  overflow: hidden;
+}
+.concept-a .a-dual-col {
+  float: left;
+  width: 50%;
+}
+.concept-a .a-dual-col.a-col-l {
+  padding-right: 7px;
+  border-right: 1px solid #24231F;
+}
+.concept-a .a-dual-col.a-col-r {
+  padding-left: 7px;
+}
+.concept-a .a-mini-k {
+  font-size: 8px;
+  color: #8A867A;
+  letter-spacing: 0.4px;
+  line-height: 10px;
+}
+.concept-a .a-mini-v {
+  font-size: 13px;
+  font-weight: bold;
+  color: #ECE7DA;
+  line-height: 16px;
+  margin-top: 1px;
+}
+.concept-a .a-mini-v span {
+  font-size: 8px;
+  font-weight: normal;
+  color: #7D796E;
+  margin-left: 3px;
+}
+.concept-a .a-mini-bar-track {
+  margin-top: 3px;
+  height: 3px;
+  background-color: #252420;
+}
+.concept-a .a-mini-bar-fill {
+  height: 3px;
+  background-color: #4ADE80;
+}
+.concept-a .a-mini-bar-fill.is-alert {
+  background-color: #FF4F00;
+}
+
+/* Right Zone: 278px (57.9%) */
+.concept-a .a-right {
+  float: left;
+  width: 278px;
+  height: 276px;
+  background-color: #141412;
+}
+.concept-a .a-spend-band {
+  height: 82px;
+  border-bottom: 1px solid #302F2A;
+  overflow: hidden;
+}
+.concept-a .a-spend-main {
+  float: left;
+  width: 185px;
+  height: 81px;
+  padding: 8px 10px 6px 11px;
+  border-right: 1px solid #282723;
+}
+.concept-a .a-spend-k {
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #8A867A;
+  line-height: 10px;
+}
+.concept-a .a-spend-num {
+  font-size: 35px;
+  font-weight: bold;
+  letter-spacing: -1.4px;
+  line-height: 38px;
+  color: #ECE7DA;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.concept-a .a-spend-num .a-cur {
+  color: #FF4F00;
+  font-size: 22px;
+  vertical-align: top;
+  line-height: 30px;
+  margin-right: 1px;
+}
+.concept-a .a-spend-sub {
+  font-size: 9px;
+  color: #9C978B;
+  margin-top: 3px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.concept-a .a-spend-sub b {
+  color: #D2CCB9;
+  font-weight: bold;
+}
+
+.concept-a .a-cache-box {
+  float: left;
+  width: 93px;
+  height: 81px;
+  padding: 8px 9px 6px 9px;
+  background-color: #171714;
+}
+.concept-a .a-cache-num {
+  font-size: 21px;
+  font-weight: bold;
+  color: #4ADE80;
+  letter-spacing: -0.6px;
+  line-height: 24px;
+  margin-top: 7px;
+  white-space: nowrap;
+}
+.concept-a .a-cache-num span {
+  font-size: 10px;
+  font-weight: normal;
+  margin-left: 1px;
+}
+.concept-a .a-cache-exact {
+  font-size: 8px;
+  color: #7D796E;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.concept-a .a-cache-bar {
+  margin-top: 7px;
+  height: 4px;
+  background-color: #252420;
+}
+.concept-a .a-cache-fill {
+  height: 4px;
+  width: 0%;
+  background-color: #4ADE80;
+}
+
+/* Middle 24h Ruled Histogram: 122px */
+.concept-a .a-chart-band {
+  height: 122px;
+  border-bottom: 1px solid #302F2A;
+  padding: 6px 10px 5px 11px;
+  overflow: hidden;
+}
+.concept-a .a-chart-hdr {
+  overflow: hidden;
+  font-size: 8px;
+  letter-spacing: 0.9px;
+  color: #8A867A;
+  line-height: 11px;
+  margin-bottom: 5px;
+}
+.concept-a .a-chart-hdr .a-l {
+  float: left;
+  font-weight: bold;
+}
+.concept-a .a-chart-hdr .a-r {
+  float: right;
+  color: #FF4F00;
+}
+.concept-a .a-plot-wrap {
+  position: relative;
+  height: 80px;
+  border-bottom: 1px solid #4A4840;
+}
+.concept-a .a-gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-top: 1px dotted #2C2B26;
+}
+.concept-a .a-gridline.g-top { top: 0; }
+.concept-a .a-gridline.g-mid { top: 40px; }
+.concept-a .a-tick-lbl {
+  position: absolute;
+  right: 0;
+  font-size: 7px;
+  color: #625F56;
+  line-height: 9px;
+}
+.concept-a .a-tick-lbl.t-top { top: 1px; }
+.concept-a .a-tick-lbl.t-mid { top: 41px; }
+.concept-a .a-bars {
+  position: relative;
+  z-index: 2;
+  height: 79px;
+  font-size: 0;
+  white-space: nowrap;
+}
+.concept-a .a-bcol {
+  display: inline-block;
+  position: relative;
+  width: 7px;
+  height: 79px;
+  margin-right: 3px;
+  vertical-align: bottom;
+}
+.concept-a .a-bcol:last-child {
+  margin-right: 0;
+}
+.concept-a .a-bstack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.concept-a .a-bseg {
+  display: block;
+  width: 100%;
+}
+.concept-a .a-bempty {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+  height: 2px;
+  background-color: #282722;
+}
+.concept-a .a-xaxis {
+  margin-top: 4px;
+  height: 11px;
+  position: relative;
+  font-size: 8px;
+  color: #7D796E;
+  line-height: 11px;
+}
+.concept-a .a-xaxis span {
+  position: absolute;
+  top: 0;
+}
+
+/* Bottom Top 3 Models Legend: 72px */
+.concept-a .a-models-band {
+  height: 72px;
+  padding: 6px 10px 5px 11px;
+  background-color: #171714;
+  overflow: hidden;
+}
+.concept-a .a-models-hdr {
+  font-size: 7.5px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #7D796E;
+  margin-bottom: 4px;
+  line-height: 10px;
+}
+.concept-a .a-mrow {
+  height: 15px;
+  line-height: 15px;
+  overflow: hidden;
+  font-size: 9.5px;
+}
+.concept-a .a-mswatch {
+  float: left;
+  width: 6px;
+  height: 6px;
+  margin-top: 4px;
+  margin-right: 6px;
+}
+.concept-a .a-mname {
+  float: left;
+  width: 142px;
+  color: #D9D3C3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.concept-a .a-mcost {
+  float: left;
+  width: 56px;
+  text-align: right;
+  color: #ECE7DA;
+  font-weight: bold;
+}
+.concept-a .a-mpct {
+  float: right;
+  width: 40px;
+  text-align: right;
+  color: #8A867A;
+  font-size: 9px;
+}
+
+/* =====================================================================
+   CONCEPT B: PURE iOS 6.1.3 SKEUOMORPHIC NATIVE (2012 Apple Retina)
+   ===================================================================== */
+.concept-b {
+  background-color: #26292e;
+  background-image:
+    -webkit-linear-gradient(45deg, rgba(255,255,255,0.025) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.025) 75%),
+    -webkit-linear-gradient(45deg, rgba(0,0,0,0.12) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.12) 75%);
+  background-image:
+    linear-gradient(45deg, rgba(255,255,255,0.025) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.025) 75%),
+    linear-gradient(45deg, rgba(0,0,0,0.12) 25%, transparent 25%, transparent 75%, rgba(0,0,0,0.12) 75%);
+  -webkit-background-size: 6px 6px;
+  background-size: 6px 6px;
+  background-position: 0 0, 3px 3px;
+  color: #f0f3f7;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Authentic iOS 6 Glossy Dark Gunmetal Navigation Bar: 34px */
+.concept-b .b-navbar {
+  position: relative;
+  height: 34px;
+  padding: 0 9px;
+  background: -webkit-linear-gradient(top, #535962 0%, #373c44 49%, #272b32 51%, #1e2127 100%);
+  background: linear-gradient(to bottom, #535962 0%, #373c44 49%, #272b32 51%, #1e2127 100%);
+  border-top: 1px solid #6c737e;
+  border-bottom: 1px solid #0b0d10;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 2px 5px rgba(0,0,0,0.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), 0 2px 5px rgba(0,0,0,0.55);
+  z-index: 5;
+}
+.concept-b .b-nav-left {
+  float: left;
+  line-height: 32px;
+}
+.concept-b .b-jewel {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  background: -webkit-linear-gradient(top, #b8ffcb 0%, #36d668 48%, #168f3c 100%);
+  background: linear-gradient(to bottom, #b8ffcb 0%, #36d668 48%, #168f3c 100%);
+  border: 1px solid #0d3a1a;
+  -webkit-box-shadow: inset 0 1px 1px rgba(255,255,255,0.8), 0 0 6px rgba(54, 214, 104, 0.75);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.8), 0 0 6px rgba(54, 214, 104, 0.75);
+  vertical-align: middle;
+  margin-right: 6px;
+  margin-top: -2px;
+}
+.concept-b .b-jewel.led-warn {
+  background: -webkit-linear-gradient(top, #ffe49c 0%, #f09a2b 48%, #b36107 100%);
+  background: linear-gradient(to bottom, #ffe49c 0%, #f09a2b 48%, #b36107 100%);
+  border-color: #5c3102;
+  -webkit-box-shadow: inset 0 1px 1px rgba(255,255,255,0.75), 0 0 6px rgba(240, 154, 43, 0.8);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.75), 0 0 6px rgba(240, 154, 43, 0.8);
+}
+.concept-b .b-jewel.led-err {
+  background: -webkit-linear-gradient(top, #ffb8b8 0%, #e03c3c 48%, #961616 100%);
+  background: linear-gradient(to bottom, #ffb8b8 0%, #e03c3c 48%, #961616 100%);
+  border-color: #4a0a0a;
+  -webkit-box-shadow: inset 0 1px 1px rgba(255,255,255,0.75), 0 0 6px rgba(224, 60, 60, 0.85);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.75), 0 0 6px rgba(224, 60, 60, 0.85);
+}
+.concept-b .b-nav-title {
+  font-size: 13px;
+  font-weight: bold;
+  color: #f4f7fb;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.9);
+  letter-spacing: -0.2px;
+}
+/* Authentic iOS 6 Recessed Segmented Switcher (A | B | C) */
+.concept-b .b-segctrl {
+  display: inline-block;
+  margin-left: 10px;
+  height: 19px;
+  line-height: 0;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  background-color: #16191e;
+  border: 1px solid #0e1014;
+  -webkit-box-shadow: inset 0 1px 2px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.14);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.14);
+  vertical-align: middle;
+  margin-top: -2px;
+  font-size: 0;
+  overflow: hidden;
+}
+.concept-b .b-seg-btn {
+  display: inline-block;
+  width: 21px;
+  height: 17px;
+  line-height: 17px;
+  text-align: center;
+  font-size: 8.5px;
+  font-weight: bold;
+  color: #8f9aa8;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.9);
+  border-right: 1px solid #0f1216;
+  vertical-align: top;
+  cursor: pointer;
+}
+.concept-b .b-seg-btn:last-child {
+  border-right: none;
+}
+.concept-b .b-seg-btn.is-on {
+  background: -webkit-linear-gradient(top, #5d6470 0%, #3d424b 50%, #2d3239 100%);
+  background: linear-gradient(to bottom, #5d6470 0%, #3d424b 50%, #2d3239 100%);
+  color: #ffffff;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28);
+}
+
+.concept-b .b-nav-right {
+  float: right;
+  padding-top: 6px;
+}
+.concept-b .b-lcd-pill {
+  display: inline-block;
+  height: 20px;
+  line-height: 18px;
+  padding: 0 7px;
+  margin-right: 6px;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  background-color: #14171c;
+  border: 1px solid #0a0c0f;
+  -webkit-box-shadow: inset 0 1px 3px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.14);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.14);
+  font-family: Menlo, "Courier New", monospace;
+  font-size: 9.5px;
+  color: #9ec8f0;
+  text-shadow: 0 0 4px rgba(100,180,255,0.35);
+  vertical-align: top;
+}
+.concept-b .b-ios-btn {
+  display: inline-block;
+  height: 20px;
+  line-height: 18px;
+  padding: 0 8px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  background: -webkit-linear-gradient(top, #5d6470 0%, #3d424b 50%, #2e333a 52%, #292d34 100%);
+  background: linear-gradient(to bottom, #5d6470 0%, #3d424b 50%, #2e333a 52%, #292d34 100%);
+  border: 1px solid #14171b;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 1px 0 rgba(255,255,255,0.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 1px 0 rgba(255,255,255,0.12);
+  color: #ffffff;
+  font-size: 9.5px;
+  font-weight: bold;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.85);
+  vertical-align: top;
+  cursor: pointer;
+}
+.concept-b .b-ios-btn:active {
+  background: -webkit-linear-gradient(top, #292d34 0%, #3d424b 100%);
+  background: linear-gradient(to bottom, #292d34 0%, #3d424b 100%);
+}
+
+/* Main Linen Canvas: 266px */
+.concept-b .b-canvas {
+  width: 480px;
+  height: 266px;
+  padding: 8px;
+  overflow: hidden;
+}
+.concept-b .b-col-left {
+  float: left;
+  width: 208px;
+  height: 250px;
+  margin-right: 8px;
+}
+
+/* Machined Recessed Metal Well */
+.concept-b .b-well {
+  -webkit-border-radius: 7px;
+  border-radius: 7px;
+  background: -webkit-linear-gradient(top, #1a1d22 0%, #21252b 100%);
+  background: linear-gradient(to bottom, #1a1d22 0%, #21252b 100%);
+  border: 1px solid #0e1014;
+  -webkit-box-shadow: inset 0 2px 6px rgba(0,0,0,0.82), 0 1px 0 rgba(255,255,255,0.13);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.82), 0 1px 0 rgba(255,255,255,0.13);
+  padding: 5px 8px;
+  overflow: hidden;
+}
+.concept-b .b-well-agy {
+  height: 147px;
+  margin-bottom: 7px;
+}
+.concept-b .b-well-oc {
+  height: 96px;
+}
+.concept-b .b-well-hdr {
+  overflow: hidden;
+  padding-bottom: 3px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #101216;
+  -webkit-box-shadow: 0 1px 0 rgba(255,255,255,0.07);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.07);
+}
+.concept-b .b-well-title {
+  float: left;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 0.7px;
+  color: #c5cdd8;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.9);
+  line-height: 12px;
+}
+.concept-b .b-well-tag {
+  float: right;
+  font-size: 8px;
+  color: #838e9c;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.85);
+  line-height: 12px;
+}
+
+.concept-b .b-tube-row {
+  margin-bottom: 5px;
+}
+.concept-b .b-tube-row:last-child {
+  margin-bottom: 0;
+}
+.concept-b .b-tube-meta {
+  overflow: hidden;
+  line-height: 12px;
+  margin-bottom: 2px;
+}
+.concept-b .b-tube-lbl {
+  float: left;
+  font-size: 9.5px;
+  font-weight: bold;
+  color: #dde3ec;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.9);
+}
+.concept-b .b-tube-lbl small {
+  font-size: 8px;
+  font-weight: normal;
+  color: #8b96a6;
+  margin-left: 3px;
+}
+.concept-b .b-tube-pct {
+  float: right;
+  font-family: Menlo, "Courier New", monospace;
+  font-size: 10px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.95);
+}
+.concept-b .b-tube-pct.is-warn {
+  color: #ffc15e;
+}
+.concept-b .b-glass-track {
+  position: relative;
+  height: 9px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  background: -webkit-linear-gradient(top, #0c0e11 0%, #171b20 55%, #1d2228 100%);
+  background: linear-gradient(to bottom, #0c0e11 0%, #171b20 55%, #1d2228 100%);
+  border: 1px solid #090b0d;
+  -webkit-box-shadow: inset 0 2px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.11);
+  box-shadow: inset 0 2px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.11);
+  overflow: hidden;
+}
+.concept-b .b-gel {
+  position: relative;
+  height: 7px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 1px 0 2px rgba(0,0,0,0.6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 1px 0 2px rgba(0,0,0,0.6);
+}
+.concept-b .b-gel-gloss {
+  position: absolute;
+  top: 0;
+  left: 1px;
+  right: 1px;
+  height: 3px;
+  -webkit-border-radius: 3px 3px 1px 1px;
+  border-radius: 3px 3px 1px 1px;
+  background: -webkit-linear-gradient(top, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.08) 100%);
+  background: linear-gradient(to bottom, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.08) 100%);
+}
+.concept-b .gel-emerald {
+  background: -webkit-linear-gradient(top, #67e686 0%, #2dc257 50%, #1e9f43 52%, #2ec459 100%);
+  background: linear-gradient(to bottom, #67e686 0%, #2dc257 50%, #1e9f43 52%, #2ec459 100%);
+}
+.concept-b .gel-aqua {
+  background: -webkit-linear-gradient(top, #7bcaff 0%, #2e8ce6 50%, #1c6ec4 52%, #2d8ee8 100%);
+  background: linear-gradient(to bottom, #7bcaff 0%, #2e8ce6 50%, #1c6ec4 52%, #2d8ee8 100%);
+}
+.concept-b .gel-amber {
+  background: -webkit-linear-gradient(top, #ffd06d 0%, #eb8e19 50%, #cc6d0a 52%, #e68c1c 100%);
+  background: linear-gradient(to bottom, #ffd06d 0%, #eb8e19 50%, #cc6d0a 52%, #e68c1c 100%);
+}
+.concept-b .gel-red {
+  background: -webkit-linear-gradient(top, #ff8f8f 0%, #e03c3c 50%, #b82323 52%, #d93838 100%);
+  background: linear-gradient(to bottom, #ff8f8f 0%, #e03c3c 50%, #b82323 52%, #d93838 100%);
+}
+
+.concept-b .b-c5h-strip {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px solid #13161a;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  overflow: hidden;
+  font-size: 8.5px;
+  color: #9ba6b5;
+  line-height: 15px;
+}
+.concept-b .b-badge-ok {
+  float: right;
+  padding: 0 6px;
+  height: 15px;
+  line-height: 13px;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  background: -webkit-linear-gradient(top, #43c867 0%, #219442 100%);
+  background: linear-gradient(to bottom, #43c867 0%, #219442 100%);
+  border: 1px solid #135726;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+  color: #ffffff;
+  font-family: Menlo, "Courier New", monospace;
+  font-size: 8px;
+  font-weight: bold;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.6);
+}
+.concept-b .b-badge-ok.is-warn {
+  background: -webkit-linear-gradient(top, #f09a2b 0%, #b86609 100%);
+  background: linear-gradient(to bottom, #f09a2b 0%, #b86609 100%);
+  border-color: #6b3903;
+}
+
+.concept-b .b-twin-cells {
+  margin-top: 5px;
+  overflow: hidden;
+}
+.concept-b .b-cell {
+  float: left;
+  width: 91px;
+  padding: 4px 6px 4px 6px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  background-color: #14171c;
+  border: 1px solid #0c0e11;
+  -webkit-box-shadow: inset 0 1px 3px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.08);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.08);
+}
+.concept-b .b-cell.first {
+  margin-right: 8px;
+}
+.concept-b .b-cell-top {
+  overflow: hidden;
+  line-height: 11px;
+  margin-bottom: 3px;
+}
+.concept-b .b-cell-k {
+  float: left;
+  font-size: 8px;
+  color: #939fae;
+}
+.concept-b .b-cell-v {
+  float: right;
+  font-family: Menlo, "Courier New", monospace;
+  font-size: 10px;
+  font-weight: bold;
+  color: #79e894;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.9);
+}
+.concept-b .b-cell-v.is-warn {
+  color: #ffc15e;
+}
+.concept-b .b-glass-track.mini {
+  height: 7px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+}
+.concept-b .b-glass-track.mini .b-gel {
+  height: 5px;
+  -webkit-border-radius: 3px;
+  border-radius: 3px;
+}
+.concept-b .b-glass-track.mini .b-gel-gloss {
+  height: 2px;
+}
+
+/* Right Column: 248px */
+.concept-b .b-col-right {
+  float: left;
+  width: 248px;
+  height: 250px;
+  -webkit-border-radius: 7px;
+  border-radius: 7px;
+  background: -webkit-linear-gradient(top, #1c2026 0%, #15181d 100%);
+  background: linear-gradient(to bottom, #1c2026 0%, #15181d 100%);
+  border: 1px solid #0c0e11;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 2px 6px rgba(0,0,0,0.55);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 2px 6px rgba(0,0,0,0.55);
+  overflow: hidden;
+}
+.concept-b .b-ledger-top {
+  height: 58px;
+  padding: 6px 9px;
+  background: -webkit-linear-gradient(top, #323740 0%, #242830 50%, #1c2027 100%);
+  background: linear-gradient(to bottom, #323740 0%, #242830 50%, #1c2027 100%);
+  border-bottom: 1px solid #0c0e12;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+  overflow: hidden;
+}
+.concept-b .b-ledger-left {
+  float: left;
+}
+.concept-b .b-ledger-k {
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 0.8px;
+  color: #a9b3c1;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.9);
+  line-height: 10px;
+}
+.concept-b .b-ledger-cost {
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: -1px;
+  line-height: 31px;
+  color: #ffffff;
+  text-shadow: 0 -1px 1px rgba(0,0,0,0.95), 0 1px 6px rgba(120,190,255,0.22);
+  margin-top: 2px;
+}
+.concept-b .b-ledger-right {
+  float: right;
+  text-align: right;
+}
+.concept-b .b-cache-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  -webkit-border-radius: 10px;
+  border-radius: 10px;
+  background: -webkit-linear-gradient(top, #3ec261 0%, #208c3e 100%);
+  background: linear-gradient(to bottom, #3ec261 0%, #208c3e 100%);
+  border: 1px solid #124f23;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 1px 2px rgba(0,0,0,0.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 1px 2px rgba(0,0,0,0.5);
+  font-size: 9px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.6);
+  line-height: 13px;
+}
+.concept-b .b-ledger-stats {
+  margin-top: 6px;
+  font-size: 9px;
+  color: #c2cbd6;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.9);
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+/* Stocks.app Style Recessed Blue-Slate Chart Screen: 108px */
+.concept-b .b-stocks-wrap {
+  height: 108px;
+  padding: 7px 9px 6px 9px;
+  border-bottom: 1px solid #0c0e11;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.concept-b .b-stocks-screen {
+  position: relative;
+  height: 94px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
+  padding: 5px 7px 4px 7px;
+  background: -webkit-linear-gradient(top, #101926 0%, #17263a 60%, #132031 100%);
+  background: linear-gradient(to bottom, #101926 0%, #17263a 60%, #132031 100%);
+  border: 1px solid #090d14;
+  -webkit-box-shadow: inset 0 2px 6px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.12);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.12);
+  overflow: hidden;
+}
+.concept-b .b-stocks-hdr {
+  overflow: hidden;
+  font-size: 8px;
+  color: #8eb2d9;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.9);
+  line-height: 10px;
+  margin-bottom: 4px;
+}
+.concept-b .b-stocks-hdr .b-l { float: left; font-weight: bold; }
+.concept-b .b-stocks-hdr .b-r { float: right; color: #b7d7f7; font-family: Menlo, "Courier New", monospace; }
+.concept-b .b-chart-area {
+  position: relative;
+  height: 57px;
+  border-bottom: 1px solid rgba(145, 185, 228, 0.32);
+}
+.concept-b .b-hgrid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-top: 1px dashed rgba(130, 175, 224, 0.18);
+}
+.concept-b .b-hgrid.g1 { top: 0; }
+.concept-b .b-hgrid.g2 { top: 28px; }
+.concept-b .b-bars {
+  position: relative;
+  z-index: 2;
+  height: 56px;
+  font-size: 0;
+  white-space: nowrap;
+}
+.concept-b .b-bcol {
+  display: inline-block;
+  position: relative;
+  width: 6px;
+  height: 56px;
+  margin-right: 3px;
+  vertical-align: bottom;
+}
+.concept-b .b-bcol:last-child { margin-right: 0; }
+.concept-b .b-bstack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  -webkit-border-radius: 1px 1px 0 0;
+  border-radius: 1px 1px 0 0;
+  overflow: hidden;
+  -webkit-box-shadow: 0 0 3px rgba(0,0,0,0.6);
+  box-shadow: 0 0 3px rgba(0,0,0,0.6);
+}
+.concept-b .b-bseg {
+  display: block;
+  width: 100%;
+}
+.concept-b .b-bempty {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 0;
+  height: 2px;
+  background-color: rgba(140, 180, 225, 0.16);
+}
+.concept-b .b-xaxis {
+  margin-top: 3px;
+  height: 10px;
+  position: relative;
+  font-family: Menlo, "Courier New", monospace;
+  font-size: 7.5px;
+  color: #7ea3cc;
+  line-height: 10px;
+}
+.concept-b .b-xaxis span { position: absolute; top: 0; }
+
+/* Bottom Grooved iOS 6 Model List: 82px */
+.concept-b .b-models {
+  height: 82px;
+  background-color: #181c22;
+}
+.concept-b .b-mrow {
+  height: 27px;
+  line-height: 25px;
+  padding: 0 9px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid #0c0e11;
+  overflow: hidden;
+  font-size: 9.5px;
+}
+.concept-b .b-mrow:last-child {
+  height: 28px;
+  border-bottom: none;
+}
+.concept-b .b-mdot {
+  float: left;
+  width: 8px;
+  height: 8px;
+  -webkit-border-radius: 4px;
+  border-radius: 4px;
+  margin-top: 8px;
+  margin-right: 6px;
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 1px 1px rgba(0,0,0,0.8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 1px 1px rgba(0,0,0,0.8);
+}
+.concept-b .b-mname {
+  float: left;
+  width: 112px;
+  color: #e2e8f0;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: bold;
+}
+.concept-b .b-mcost {
+  float: left;
+  width: 52px;
+  text-align: right;
+  font-family: Menlo, "Courier New", monospace;
+  font-size: 9.5px;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 0 -1px 0 rgba(0,0,0,0.9);
+}
+.concept-b .b-mpill {
+  float: right;
+  margin-top: 5px;
+  height: 15px;
+  line-height: 14px;
+  padding: 0 5px;
+  -webkit-border-radius: 8px;
+  border-radius: 8px;
+  background-color: #101317;
+  border: 1px solid #090b0e;
+  -webkit-box-shadow: inset 0 1px 2px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.08);
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.85), 0 1px 0 rgba(255,255,255,0.08);
+  font-family: Menlo, "Courier New", monospace;
+  font-size: 8px;
+  color: #9cb2c9;
+}
+
+/* =====================================================================
+   CONCEPT C: SWISS GRID / BLOOMBERG MINIMAL DIGITAL WALL
+   Zero border-radius, zero shadows, zero cards, zero gradients.
+   ===================================================================== */
+.concept-c {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.concept-c .c-mono {
+  font-family: Menlo, "Courier New", monospace;
+}
+.concept-c .c-left {
+  float: left;
+  width: 246px;
+  height: 300px;
+  border-right: 1px solid #262626;
+}
+.concept-c .c-right {
+  float: left;
+  width: 234px;
+  height: 300px;
+}
+
+/* Top-Left Hero Cell: 172px */
+.concept-c .c-hero {
+  height: 172px;
+  padding: 10px 12px 9px 12px;
+  border-bottom: 1px solid #262626;
+  overflow: hidden;
+}
+.concept-c .c-meta-bar {
+  overflow: hidden;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #7A7A7A;
+  line-height: 11px;
+}
+.concept-c .c-meta-l { float: left; font-weight: bold; }
+.concept-c .c-meta-r { float: right; color: #9A9A9A; }
+.concept-c .c-sw-bar {
+  display: inline-block;
+  margin-right: 8px;
+}
+.concept-c .c-sw-idx {
+  display: inline-block;
+  padding: 0 3px;
+  color: #505050;
+  cursor: pointer;
+}
+.concept-c .c-sw-idx.is-on {
+  color: #FFFFFF;
+  border-bottom: 1px solid #F5A623;
+}
+.concept-c .c-refresh-tap {
+  cursor: pointer;
+}
+.concept-c .c-live-sq {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background-color: #B8F344;
+  vertical-align: middle;
+  margin-right: 4px;
+  margin-top: -1px;
+}
+.concept-c .c-live-sq.led-warn {
+  background-color: #F5A623;
+}
+.concept-c .c-live-sq.led-err {
+  background-color: #EF4444;
+}
+
+.concept-c .c-big-usd {
+  font-size: 44px;
+  font-weight: bold;
+  letter-spacing: -2px;
+  line-height: 44px;
+  color: #FFFFFF;
+  margin-top: 6px;
+  white-space: nowrap;
+}
+.concept-c .c-big-usd .c-sym {
+  font-size: 24px;
+  font-weight: normal;
+  color: #7A7A7A;
+  vertical-align: top;
+  line-height: 36px;
+  margin-right: 1px;
+}
+
+.concept-c .c-kpi-strip {
+  margin-top: 8px;
+  padding: 6px 0;
+  border-top: 1px solid #1E1E1E;
+  border-bottom: 1px solid #262626;
+  overflow: hidden;
+}
+.concept-c .c-kpi {
+  float: left;
+  width: 33.33%;
+}
+.concept-c .c-kpi.mid,
+.concept-c .c-kpi.last {
+  padding-left: 6px;
+  border-left: 1px solid #1E1E1E;
+}
+.concept-c .c-kpi-k {
+  font-size: 7.5px;
+  letter-spacing: 0.7px;
+  color: #6E6E6E;
+  line-height: 9px;
+}
+.concept-c .c-kpi-v {
+  font-size: 11px;
+  font-weight: bold;
+  color: #E6E6E6;
+  line-height: 14px;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+.concept-c .c-kpi-v.is-lime {
+  color: #B8F344;
+}
+
+.concept-c .c-low-focus {
+  margin-top: 8px;
+  overflow: hidden;
+}
+.concept-c .c-low-num {
+  float: left;
+  font-size: 29px;
+  font-weight: bold;
+  letter-spacing: -1.2px;
+  line-height: 29px;
+  color: #F5A623;
+  margin-right: 9px;
+}
+.concept-c .c-low-num span {
+  font-size: 13px;
+  font-weight: normal;
+  margin-left: 1px;
+}
+.concept-c .c-low-info {
+  float: left;
+  width: 138px;
+  padding-top: 1px;
+}
+.concept-c .c-low-k {
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 0.8px;
+  color: #F5A623;
+  line-height: 10px;
+}
+.concept-c .c-low-sub {
+  font-size: 9px;
+  color: #8A8A8A;
+  line-height: 12px;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.concept-c .c-low-rule {
+  margin-top: 4px;
+  height: 2px;
+  background-color: #222222;
+}
+.concept-c .c-low-rule-fill {
+  height: 2px;
+  width: 0%;
+  background-color: #F5A623;
+}
+
+/* Bottom-Left Cell: Minimalist 24h Thin-Bar Chart: 128px */
+.concept-c .c-chart-cell {
+  height: 128px;
+  padding: 9px 12px 8px 12px;
+  overflow: hidden;
+}
+.concept-c .c-chart-top {
+  overflow: hidden;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #7A7A7A;
+  line-height: 10px;
+  margin-bottom: 8px;
+}
+.concept-c .c-chart-top .c-l { float: left; font-weight: bold; }
+.concept-c .c-chart-top .c-r { float: right; color: #FFFFFF; }
+.concept-c .c-plot {
+  position: relative;
+  height: 76px;
+  border-bottom: 1px solid #3A3A3A;
+}
+.concept-c .c-refline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 38px;
+  height: 1px;
+  background-color: #171717;
+}
+.concept-c .c-bars {
+  position: relative;
+  z-index: 2;
+  height: 75px;
+  font-size: 0;
+  white-space: nowrap;
+}
+.concept-c .c-bcol {
+  display: inline-block;
+  position: relative;
+  width: 5px;
+  height: 75px;
+  margin-right: 4px;
+  vertical-align: bottom;
+}
+.concept-c .c-bcol:last-child { margin-right: 0; }
+.concept-c .c-bstack {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+.concept-c .c-bseg {
+  display: block;
+  width: 100%;
+}
+.concept-c .c-bempty {
+  position: absolute;
+  left: 1px;
+  right: 1px;
+  bottom: 0;
+  height: 1px;
+  background-color: #2C2C2C;
+}
+.concept-c .c-xaxis {
+  margin-top: 5px;
+  height: 11px;
+  position: relative;
+  font-size: 8px;
+  color: #6E6E6E;
+  line-height: 11px;
+}
+.concept-c .c-xaxis span { position: absolute; top: 0; }
+
+/* Right Column: Swiss Editorial Vertical Data Table: 234x300 */
+.concept-c .c-sec {
+  padding: 7px 12px 6px 12px;
+  border-bottom: 1px solid #262626;
+  overflow: hidden;
+}
+.concept-c .c-sec.s-agy { height: 122px; }
+.concept-c .c-sec.s-oc  { height: 95px; }
+.concept-c .c-sec.s-mod { height: 83px; padding-top: 8px; border-bottom: none; }
+
+.concept-c .c-sec-k {
+  overflow: hidden;
+  font-size: 8px;
+  font-weight: bold;
+  letter-spacing: 1.2px;
+  color: #7A7A7A;
+  line-height: 10px;
+  margin-bottom: 6px;
+}
+.concept-c .c-sec-k .c-r {
+  float: right;
+  font-weight: normal;
+  color: #555555;
+}
+.concept-c .c-trow {
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+.concept-c .c-trow:last-child {
+  margin-bottom: 0;
+}
+.concept-c .c-tline {
+  overflow: hidden;
+  line-height: 12px;
+}
+.concept-c .c-tlbl {
+  float: left;
+  font-size: 9.5px;
+  font-weight: bold;
+  color: #D4D4D4;
+  letter-spacing: 0.2px;
+}
+.concept-c .c-tlbl.is-amber {
+  color: #F5A623;
+}
+.concept-c .c-treset {
+  float: left;
+  margin-left: 6px;
+  font-size: 8px;
+  color: #666666;
+  line-height: 12px;
+}
+.concept-c .c-tval {
+  float: right;
+  font-size: 10.5px;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+.concept-c .c-tval.is-lime { color: #B8F344; }
+.concept-c .c-tval.is-amber { color: #F5A623; }
+
+.concept-c .c-hairtrack {
+  margin-top: 3px;
+  height: 2px;
+  background-color: #1C1C1C;
+}
+.concept-c .c-hairfill {
+  height: 2px;
+  background-color: #FFFFFF;
+}
+.concept-c .c-hairfill.is-lime { background-color: #B8F344; }
+.concept-c .c-hairfill.is-amber { background-color: #F5A623; }
+.concept-c .c-hairfill.is-muted { background-color: #7D7D7D; }
+
+.concept-c .c-mrow {
+  margin-bottom: 6px;
+}
+.concept-c .c-mrow:last-child {
+  margin-bottom: 0;
+}
+.concept-c .c-mmark {
+  float: left;
+  width: 5px;
+  height: 5px;
+  margin-top: 4px;
+  margin-right: 6px;
+}
+.concept-c .c-mname {
+  float: left;
+  width: 104px;
+  font-size: 9.5px;
+  color: #D4D4D4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.concept-c .c-mcost {
+  float: left;
+  width: 52px;
+  text-align: right;
+  font-size: 10px;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+.concept-c .c-mpct {
+  float: right;
+  width: 36px;
+  text-align: right;
+  font-size: 8.5px;
+  color: #7A7A7A;
+}
+</style>
+</head>
+<body>
+<div id="viewport" class="viewport">
+  <div id="track" class="track">
+
+    <!-- ===============================================================
+         SLIDE 0: CONCEPT A - BRAUN / DIETER RAMS TELEMETRY INSTRUMENT
+         =============================================================== -->
+    <div id="slide-0" class="slide slide-bg-a">
+      <div id="screen-a" class="screen-4s concept-a">
+        <div class="a-topbar">
+          <div class="a-brand"><span id="a-led" class="a-led"></span><b>QUOTA-4S</b> // TELEMETRY</div>
+          <div class="a-top-right a-mono">
+            <span class="a-sw-grp">
+              <span class="a-sw-pip is-on" data-go="0">A</span><span class="a-sw-pip" data-go="1">B</span><span class="a-sw-pip" data-go="2">C</span>
+            </span>
+            <span id="a-time" class="a-top-time">LIVE --:--</span>
+            <span id="a-sync" class="a-sync-key" data-refresh="1"><span class="a-sync-dot"></span><span id="a-sync-lbl">SYNC</span></span>
+          </div>
+        </div>
+
+        <div class="a-body">
+          <!-- Left 202px: Quota Gauges -->
+          <div class="a-left">
+            <div class="a-ch-agy">
+              <div class="a-sec-hdr">ANTIGRAVITY<span id="a-agy-tag" class="a-r a-mono">REMAIN / RST</span></div>
+              <div class="a-ch-pad">
+                <div class="a-primary-dial">
+                  <div class="a-row-line">
+                    <div id="a-gem-wk-pct" class="a-big-pct a-mono">--<span>%</span></div>
+                    <div class="a-dial-meta">
+                      <div class="a-dial-name">GEMINI WK</div>
+                      <div id="a-gem-wk-rst" class="a-dial-reset a-mono">RST --</div>
+                    </div>
+                  </div>
+                  <div id="a-gem-wk-seg" class="a-segbar"></div>
+                </div>
+
+                <div class="a-sub-gauge">
+                  <div class="a-row-line">
+                    <div class="a-sub-label">GEMINI 5H</div>
+                    <div id="a-gem-5h-val" class="a-sub-val a-mono">--<em>--</em></div>
+                  </div>
+                  <div id="a-gem-5h-seg" class="a-segbar a-segbar-sm"></div>
+                </div>
+
+                <div class="a-sub-gauge">
+                  <div class="a-row-line">
+                    <div class="a-sub-label">CLAUDE</div>
+                    <div id="a-cl-val" class="a-sub-val a-mono">--<em>--</em> · <span class="a-pill-ok">5H --</span></div>
+                  </div>
+                  <div id="a-cl-seg" class="a-segbar a-segbar-sm"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="a-ch-oc">
+              <div class="a-sec-hdr">OPENCODE GO<span id="a-oc-tag" class="a-r a-mono">LOW WATERMARK</span></div>
+              <div class="a-ch-pad">
+                <div class="a-row-line">
+                  <div id="a-oc-mo-pct" class="a-big-pct is-alert a-mono">--<span>%</span></div>
+                  <div class="a-dial-meta">
+                    <div id="a-oc-mo-lbl" class="a-dial-name is-alert">MONTH QUOTA</div>
+                    <div id="a-oc-mo-rst" class="a-dial-reset a-mono">RST --</div>
+                  </div>
+                </div>
+                <div id="a-oc-mo-seg" class="a-segbar"></div>
+
+                <div class="a-dual-row">
+                  <div class="a-dual-col a-col-l">
+                    <div class="a-mini-k">5H WINDOW</div>
+                    <div id="a-oc-5h-val" class="a-mini-v a-mono">--<span>--</span></div>
+                    <div class="a-mini-bar-track"><div id="a-oc-5h-bar" class="a-mini-bar-fill" style="width:0%;"></div></div>
+                  </div>
+                  <div class="a-dual-col a-col-r">
+                    <div class="a-mini-k">7D WINDOW</div>
+                    <div id="a-oc-7d-val" class="a-mini-v a-mono">--<span>--</span></div>
+                    <div class="a-mini-bar-track"><div id="a-oc-7d-bar" class="a-mini-bar-fill" style="width:0%;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 278px: Energy Meter + 24h Ruled Histogram + Top 3 -->
+          <div class="a-right">
+            <div class="a-spend-band">
+              <div class="a-spend-main">
+                <div class="a-spend-k">TODAY SPEND (USD)</div>
+                <div id="a-spend" class="a-spend-num a-mono"><span class="a-cur">$</span>0.00</div>
+                <div id="a-spend-sub" class="a-spend-sub a-mono"><b>--</b> TOK · <b>--</b> CALLS</div>
+              </div>
+              <div class="a-cache-box">
+                <div class="a-spend-k">CACHE HIT</div>
+                <div id="a-cache-big" class="a-cache-num a-mono">--<span>%</span></div>
+                <div id="a-cache-exact" class="a-cache-exact a-mono">EXACT --%</div>
+                <div class="a-cache-bar"><div id="a-cache-bar" class="a-cache-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="a-chart-band">
+              <div class="a-chart-hdr">
+                <span class="a-l">24H HOURLY BURN</span>
+                <span id="a-peak" class="a-r a-mono">PEAK $0.00</span>
+              </div>
+              <div class="a-plot-wrap">
+                <div class="a-gridline g-top"></div>
+                <div class="a-gridline g-mid"></div>
+                <span id="a-ytick-top" class="a-tick-lbl t-top a-mono">$0</span>
+                <span id="a-ytick-mid" class="a-tick-lbl t-mid a-mono">$0</span>
+                <div class="a-bars" id="bars-a"></div>
+              </div>
+              <div class="a-xaxis a-mono">
+                <span style="left:0;">00</span>
+                <span style="left:59px;">06</span>
+                <span style="left:119px;">12</span>
+                <span style="left:179px;">18</span>
+                <span style="left:226px;">23</span>
+              </div>
+            </div>
+
+            <div class="a-models-band">
+              <div class="a-models-hdr">TOP 3 MODELS // COST SHARE</div>
+              <div id="a-models"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="portrait-hint">横屏 480×300 体验最佳 · 左右滑动切换方案 A / B / C</div>
+    </div>
+
+    <!-- ===============================================================
+         SLIDE 1: CONCEPT B - PURE iOS 6.1.3 SKEUOMORPHIC NATIVE
+         =============================================================== -->
+    <div id="slide-1" class="slide slide-bg-b">
+      <div id="screen-b" class="screen-4s concept-b">
+        <div class="b-navbar">
+          <div class="b-nav-left">
+            <span id="b-led" class="b-jewel"></span>
+            <span class="b-nav-title">Quota Monitor</span>
+            <span class="b-segctrl">
+              <span class="b-seg-btn" data-go="0">A</span><span class="b-seg-btn is-on" data-go="1">B</span><span class="b-seg-btn" data-go="2">C</span>
+            </span>
+          </div>
+          <div class="b-nav-right">
+            <span id="b-time" class="b-lcd-pill">--:--</span>
+            <span id="b-refresh" class="b-ios-btn" data-refresh="1">Refresh</span>
+          </div>
+        </div>
+
+        <div class="b-canvas">
+          <!-- Left 208px: Recessed Glass Battery Wells -->
+          <div class="b-col-left">
+            <div class="b-well b-well-agy">
+              <div class="b-well-hdr">
+                <span class="b-well-title">ANTIGRAVITY</span>
+                <span id="b-agy-tag" class="b-well-tag">剩余电量</span>
+              </div>
+
+              <div class="b-tube-row">
+                <div class="b-tube-meta">
+                  <span class="b-tube-lbl">Gemini 周<small id="b-gem-wk-rst">--</small></span>
+                  <span id="b-gem-wk-pct" class="b-tube-pct">--</span>
+                </div>
+                <div class="b-glass-track">
+                  <div id="b-gem-wk-gel" class="b-gel gel-emerald" style="width:0%;"><div class="b-gel-gloss"></div></div>
+                </div>
+              </div>
+
+              <div class="b-tube-row">
+                <div class="b-tube-meta">
+                  <span class="b-tube-lbl">Gemini 5h<small id="b-gem-5h-rst">--</small></span>
+                  <span id="b-gem-5h-pct" class="b-tube-pct">--</span>
+                </div>
+                <div class="b-glass-track">
+                  <div id="b-gem-5h-gel" class="b-gel gel-emerald" style="width:0%;"><div class="b-gel-gloss"></div></div>
+                </div>
+              </div>
+
+              <div class="b-tube-row">
+                <div class="b-tube-meta">
+                  <span class="b-tube-lbl">Claude/GPT 周<small id="b-cl-wk-rst">--</small></span>
+                  <span id="b-cl-wk-pct" class="b-tube-pct">--</span>
+                </div>
+                <div class="b-glass-track">
+                  <div id="b-cl-wk-gel" class="b-gel gel-aqua" style="width:0%;"><div class="b-gel-gloss"></div></div>
+                </div>
+              </div>
+
+              <div class="b-c5h-strip">
+                <span id="b-cl-5h-lbl">Claude/GPT 5h 窗口</span>
+                <span id="b-cl-5h-badge" class="b-badge-ok">--</span>
+              </div>
+            </div>
+
+            <div class="b-well b-well-oc">
+              <div class="b-well-hdr">
+                <span class="b-well-title">OPENCODE GO</span>
+                <span id="b-oc-tag" class="b-well-tag">套餐槽</span>
+              </div>
+
+              <div class="b-tube-row">
+                <div class="b-tube-meta">
+                  <span class="b-tube-lbl">月额度<small id="b-oc-mo-rst">--</small></span>
+                  <span id="b-oc-mo-pct" class="b-tube-pct is-warn">--</span>
+                </div>
+                <div class="b-glass-track">
+                  <div id="b-oc-mo-gel" class="b-gel gel-amber" style="width:0%;"><div class="b-gel-gloss"></div></div>
+                </div>
+              </div>
+
+              <div class="b-twin-cells">
+                <div class="b-cell first">
+                  <div class="b-cell-top">
+                    <span id="b-oc-5h-lbl" class="b-cell-k">5h · --</span>
+                    <span id="b-oc-5h-pct" class="b-cell-v">--</span>
+                  </div>
+                  <div class="b-glass-track mini">
+                    <div id="b-oc-5h-gel" class="b-gel gel-emerald" style="width:0%;"><div class="b-gel-gloss"></div></div>
+                  </div>
+                </div>
+                <div class="b-cell">
+                  <div class="b-cell-top">
+                    <span id="b-oc-7d-lbl" class="b-cell-k">7d · --</span>
+                    <span id="b-oc-7d-pct" class="b-cell-v">--</span>
+                  </div>
+                  <div class="b-glass-track mini">
+                    <div id="b-oc-7d-gel" class="b-gel gel-emerald" style="width:0%;"><div class="b-gel-gloss"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 248px: Today Ledger & Stocks Chart -->
+          <div class="b-col-right">
+            <div class="b-ledger-top">
+              <div class="b-ledger-left">
+                <div class="b-ledger-k">今日消耗账单</div>
+                <div id="b-spend" class="b-ledger-cost">$0.00</div>
+              </div>
+              <div class="b-ledger-right">
+                <div id="b-cache" class="b-cache-pill">缓存 --%</div>
+                <div id="b-stats" class="b-ledger-stats">-- Token · --次</div>
+              </div>
+            </div>
+
+            <div class="b-stocks-wrap">
+              <div class="b-stocks-screen">
+                <div class="b-stocks-hdr">
+                  <span class="b-l">24H 分时消耗</span>
+                  <span id="b-peak" class="b-r">MAX $0.00</span>
+                </div>
+                <div class="b-chart-area">
+                  <div class="b-hgrid g1"></div>
+                  <div class="b-hgrid g2"></div>
+                  <div class="b-bars" id="bars-b"></div>
+                </div>
+                <div class="b-xaxis">
+                  <span style="left:0;">00</span>
+                  <span style="left:53px;">06</span>
+                  <span style="left:107px;">12</span>
+                  <span style="left:161px;">18</span>
+                  <span style="left:203px;">23</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="b-models" class="b-models"></div>
+          </div>
+        </div>
+      </div>
+      <div class="portrait-hint">横屏 480×300 体验最佳 · 左右滑动切换方案 A / B / C</div>
+    </div>
+
+    <!-- ===============================================================
+         SLIDE 2: CONCEPT C - SWISS GRID / BLOOMBERG MINIMAL DIGITAL WALL
+         =============================================================== -->
+    <div id="slide-2" class="slide slide-bg-c">
+      <div id="screen-c" class="screen-4s concept-c">
+        <!-- Left Column: 246px -->
+        <div class="c-left">
+          <div class="c-hero">
+            <div class="c-meta-bar c-mono">
+              <span class="c-meta-l">TODAY USD</span>
+              <span class="c-meta-r">
+                <span class="c-sw-bar">
+                  <span class="c-sw-idx" data-go="0">A</span><span class="c-sw-idx" data-go="1">B</span><span class="c-sw-idx is-on" data-go="2">C</span>
+                </span>
+                <span id="c-refresh" class="c-refresh-tap" data-refresh="1"><span id="c-led" class="c-live-sq"></span><span id="c-time">--:--</span></span>
+              </span>
+            </div>
+
+            <div id="c-spend" class="c-big-usd c-mono"><span class="c-sym">$</span>0.00</div>
+
+            <div class="c-kpi-strip">
+              <div class="c-kpi">
+                <div class="c-kpi-k c-mono">TOKENS</div>
+                <div id="c-tok" class="c-kpi-v c-mono">--</div>
+              </div>
+              <div class="c-kpi mid">
+                <div class="c-kpi-k c-mono">CALLS</div>
+                <div id="c-calls" class="c-kpi-v c-mono">--</div>
+              </div>
+              <div class="c-kpi last">
+                <div class="c-kpi-k c-mono">CACHE HIT</div>
+                <div id="c-cache" class="c-kpi-v is-lime c-mono">--%</div>
+              </div>
+            </div>
+
+            <div class="c-low-focus">
+              <div id="c-low-num" class="c-low-num c-mono">--<span>%</span></div>
+              <div class="c-low-info">
+                <div class="c-low-k c-mono">LOWEST WATERMARK</div>
+                <div id="c-low-sub" class="c-low-sub">--</div>
+                <div class="c-low-rule"><div id="c-low-bar" class="c-low-rule-fill"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="c-chart-cell">
+            <div class="c-chart-top c-mono">
+              <span class="c-l">24H HOURLY PROFILE</span>
+              <span id="c-peak" class="c-r">MAX $0.00</span>
+            </div>
+            <div class="c-plot">
+              <div class="c-refline"></div>
+              <div class="c-bars" id="bars-c"></div>
+            </div>
+            <div class="c-xaxis c-mono">
+              <span style="left:0;">00</span>
+              <span style="left:53px;">06</span>
+              <span style="left:107px;">12</span>
+              <span style="left:161px;">18</span>
+              <span style="left:202px;">23</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: 234px Swiss Vertical Table -->
+        <div class="c-right">
+          <div class="c-sec s-agy">
+            <div class="c-sec-k c-mono">ANTIGRAVITY<span id="c-agy-tag" class="c-r">REMAIN</span></div>
+
+            <div class="c-trow">
+              <div class="c-tline">
+                <span class="c-tlbl">Gemini 周</span>
+                <span id="c-gem-wk-rst" class="c-treset c-mono">--</span>
+                <span id="c-gem-wk-val" class="c-tval c-mono">--</span>
+              </div>
+              <div class="c-hairtrack"><div id="c-gem-wk-bar" class="c-hairfill" style="width:0%;"></div></div>
+            </div>
+
+            <div class="c-trow">
+              <div class="c-tline">
+                <span class="c-tlbl">Gemini 5h</span>
+                <span id="c-gem-5h-rst" class="c-treset c-mono">--</span>
+                <span id="c-gem-5h-val" class="c-tval c-mono">--</span>
+              </div>
+              <div class="c-hairtrack"><div id="c-gem-5h-bar" class="c-hairfill" style="width:0%;"></div></div>
+            </div>
+
+            <div class="c-trow">
+              <div class="c-tline">
+                <span class="c-tlbl">Claude/GPT 周</span>
+                <span id="c-cl-wk-rst" class="c-treset c-mono">--</span>
+                <span id="c-cl-wk-val" class="c-tval c-mono">--</span>
+              </div>
+              <div class="c-hairtrack"><div id="c-cl-wk-bar" class="c-hairfill is-muted" style="width:0%;"></div></div>
+            </div>
+
+            <div class="c-trow">
+              <div class="c-tline">
+                <span class="c-tlbl">Claude/GPT 5h</span>
+                <span id="c-cl-5h-rst" class="c-treset c-mono">--</span>
+                <span id="c-cl-5h-val" class="c-tval is-lime c-mono">--</span>
+              </div>
+              <div class="c-hairtrack"><div id="c-cl-5h-bar" class="c-hairfill is-lime" style="width:0%;"></div></div>
+            </div>
+          </div>
+
+          <div class="c-sec s-oc">
+            <div class="c-sec-k c-mono">OPENCODE GO<span id="c-oc-tag" class="c-r">PLAN</span></div>
+
+            <div class="c-trow">
+              <div class="c-tline">
+                <span class="c-tlbl">5h 窗口</span>
+                <span id="c-oc-5h-rst" class="c-treset c-mono">--</span>
+                <span id="c-oc-5h-val" class="c-tval c-mono">--</span>
+              </div>
+              <div class="c-hairtrack"><div id="c-oc-5h-bar" class="c-hairfill" style="width:0%;"></div></div>
+            </div>
+
+            <div class="c-trow">
+              <div class="c-tline">
+                <span class="c-tlbl">7d 窗口</span>
+                <span id="c-oc-7d-rst" class="c-treset c-mono">--</span>
+                <span id="c-oc-7d-val" class="c-tval c-mono">--</span>
+              </div>
+              <div class="c-hairtrack"><div id="c-oc-7d-bar" class="c-hairfill" style="width:0%;"></div></div>
+            </div>
+
+            <div class="c-trow">
+              <div class="c-tline">
+                <span id="c-oc-mo-lbl" class="c-tlbl is-amber">月额度</span>
+                <span id="c-oc-mo-rst" class="c-treset c-mono">--</span>
+                <span id="c-oc-mo-val" class="c-tval is-amber c-mono">--</span>
+              </div>
+              <div class="c-hairtrack"><div id="c-oc-mo-bar" class="c-hairfill is-amber" style="width:0%;"></div></div>
+            </div>
+          </div>
+
+          <div class="c-sec s-mod">
+            <div class="c-sec-k c-mono">TOP 3 MODELS<span class="c-r">USD / SHARE</span></div>
+            <div id="c-models"></div>
+          </div>
+        </div>
+      </div>
+      <div class="portrait-hint">横屏 480×300 体验最佳 · 左右滑动切换方案 A / B / C</div>
+    </div>
+
+  </div>
+</div>
+
+<script type="text/javascript">
+/* Pure ES5 Controller: iPhone 4s iOS 6.1.3 Safari Compatible */
+(function () {
+  var SLIDE_COUNT = 3;
+  var POLL_MS = 60000;
+  var currentSlide = 0;
+  var slideW = 480;
+  var slideH = 300;
+  var isLoading = false;
+  var pollTimer = null;
+
+  var viewportEl = byId("viewport");
+  var trackEl = byId("track");
+  var slideEls = [byId("slide-0"), byId("slide-1"), byId("slide-2")];
+  var screenEls = [byId("screen-a"), byId("screen-b"), byId("screen-c")];
+
+  function byId(id) {
+    return document.getElementById(id);
+  }
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) {
+      return "";
+    }
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function clampPct(v) {
+    if (typeof v !== "number" || isNaN(v)) {
+      return null;
+    }
+    if (v < 0) {
+      return 0;
+    }
+    if (v > 100) {
+      return 100;
+    }
+    return v;
+  }
+
+  function fmtPct1(v) {
+    var p = clampPct(v);
+    if (p === null) {
+      return "--";
+    }
+    if (p >= 99.95) {
+      return "100%";
+    }
+    return p.toFixed(1) + "%";
+  }
+
+  function fmtPctInt(v) {
+    var p = clampPct(v);
+    if (p === null) {
+      return "--";
+    }
+    return Math.round(p) + "%";
+  }
+
+  function fmtCommaInt(n) {
+    if (typeof n !== "number" || isNaN(n)) {
+      return "--";
+    }
+    var s = String(Math.round(n));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function fmtUsdNum(costUsd, costStr) {
+    if (typeof costUsd === "number" && !isNaN(costUsd)) {
+      return costUsd.toFixed(2);
+    }
+    if (costStr && typeof costStr === "string") {
+      return costStr.replace(/^\$/, "");
+    }
+    return "0.00";
+  }
+
+  function fmtShortTime(hms) {
+    if (!hms || typeof hms !== "string") {
+      return "--:--";
+    }
+    return hms.length >= 5 ? hms.slice(0, 5) : hms;
+  }
+
+  function pad2(n) {
+    return (n < 10 ? "0" : "") + n;
+  }
+
+  function parseIsoUtc(isoStr) {
+    if (!isoStr || typeof isoStr !== "string") {
+      return NaN;
+    }
+    var m = isoStr.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})/);
+    if (!m) {
+      return NaN;
+    }
+    return Date.UTC(
+      parseInt(m[1], 10),
+      parseInt(m[2], 10) - 1,
+      parseInt(m[3], 10),
+      parseInt(m[4], 10),
+      parseInt(m[5], 10),
+      parseInt(m[6], 10)
+    );
+  }
+
+  function formatCountdown(isoStr, pct, readyWord) {
+    if (!isoStr || isoStr.indexOf("1970-01-01") === 0) {
+      if (pct !== null && pct >= 99.9) {
+        return readyWord || "READY";
+      }
+      return "--";
+    }
+    var targetMs = parseIsoUtc(isoStr);
+    if (isNaN(targetMs)) {
+      return "--";
+    }
+    var diffSec = Math.floor((targetMs - (new Date().getTime())) / 1000);
+    if (diffSec <= 0) {
+      return "0m";
+    }
+    var days = Math.floor(diffSec / 86400);
+    var hours = Math.floor((diffSec % 86400) / 3600);
+    var mins = Math.floor((diffSec % 3600) / 60);
+    if (days > 0) {
+      return days + "d" + (hours > 0 ? hours + "h" : "");
+    }
+    if (hours > 0) {
+      return hours + "h" + (mins > 0 ? mins + "m" : "");
+    }
+    return Math.max(1, mins) + "m";
+  }
+
+  /* ===================================================================
+     SWIPE CAROUSEL LAYOUT & GESTURES (iOS 6.1.3 Hardware Accelerated)
+     =================================================================== */
+  function setTrackX(px, animate) {
+    if (animate) {
+      trackEl.className = "track is-anim";
+    } else {
+      trackEl.className = "track";
+    }
+    var tf = "translate3d(" + Math.round(px) + "px, 0px, 0px)";
+    trackEl.style.webkitTransform = tf;
+    trackEl.style.transform = tf;
+  }
+
+  function layoutSlides() {
+    slideW = window.innerWidth || document.documentElement.clientWidth || 480;
+    slideH = window.innerHeight || document.documentElement.clientHeight || 300;
+    if (slideW < 100) {
+      slideW = 480;
+    }
+    if (slideH < 100) {
+      slideH = 300;
+    }
+
+    trackEl.style.width = (slideW * SLIDE_COUNT) + "px";
+    var i, sEl, scEl, scale, leftPx, topPx, tf, showHint, hints;
+    var isPortraitFit = (slideW < 480 || slideH < 300);
+
+    for (i = 0; i < SLIDE_COUNT; i++) {
+      sEl = slideEls[i];
+      scEl = screenEls[i];
+      sEl.style.width = slideW + "px";
+      sEl.style.height = slideH + "px";
+
+      if (isPortraitFit) {
+        scale = Math.min(slideW / 480, slideH / 300);
+        leftPx = Math.floor((slideW - 480 * scale) / 2);
+        topPx = Math.floor((slideH - 300 * scale) / 2);
+        scEl.style.left = leftPx + "px";
+        scEl.style.top = topPx + "px";
+        tf = "scale(" + scale.toFixed(4) + ")";
+        scEl.style.webkitTransform = tf;
+        scEl.style.transform = tf;
+      } else {
+        leftPx = Math.floor((slideW - 480) / 2);
+        topPx = Math.floor((slideH - 300) / 2);
+        scEl.style.left = leftPx + "px";
+        scEl.style.top = topPx + "px";
+        scEl.style.webkitTransform = "";
+        scEl.style.transform = "";
+      }
+    }
+
+    showHint = (slideW < 450 && slideH > 340);
+    hints = document.querySelectorAll(".portrait-hint");
+    for (i = 0; i < hints.length; i++) {
+      hints[i].style.display = showHint ? "block" : "none";
+    }
+
+    setTrackX(-currentSlide * slideW, false);
+  }
+
+  function updateSwitcherIndicators() {
+    var nodes = document.querySelectorAll("[data-go]");
+    var i, n, idx, base;
+    for (i = 0; i < nodes.length; i++) {
+      n = nodes[i];
+      idx = parseInt(n.getAttribute("data-go"), 10);
+      base = n.className.replace(/\bis-on\b/g, "").replace(/\s+/g, " ").replace(/^\s+|\s+$/g, "");
+      if (idx === currentSlide) {
+        n.className = base + " is-on";
+      } else {
+        n.className = base;
+      }
+    }
+  }
+
+  function goToSlide(idx, animate) {
+    if (idx < 0) {
+      idx = 0;
+    }
+    if (idx >= SLIDE_COUNT) {
+      idx = SLIDE_COUNT - 1;
+    }
+    currentSlide = idx;
+    setTrackX(-currentSlide * slideW, animate !== false);
+    updateSwitcherIndicators();
+    try {
+      window.localStorage.setItem("iqm_slide", String(currentSlide));
+    } catch (e) {}
+  }
+
+  window.goToSlide = goToSlide;
+
+  /* Check if event target is an interactive control (skip drag capture) */
+  function isControlTarget(target) {
+    var el = target;
+    while (el && el !== viewportEl) {
+      if (el.getAttribute && (el.getAttribute("data-go") !== null || el.getAttribute("data-refresh") !== null)) {
+        return true;
+      }
+      el = el.parentNode;
+    }
+    return false;
+  }
+
+  /* Unified Touch + Mouse Horizontal Swipe Engine */
+  var dragActive = false;
+  var dragLocked = false;
+  var dragVertical = false;
+  var startX = 0;
+  var startY = 0;
+  var lastDx = 0;
+  var startTime = 0;
+
+  function beginDrag(x, y) {
+    dragActive = true;
+    dragLocked = false;
+    dragVertical = false;
+    startX = x;
+    startY = y;
+    lastDx = 0;
+    startTime = new Date().getTime();
+  }
+
+  function moveDrag(x, y, evt) {
+    if (!dragActive || dragVertical) {
+      return;
+    }
+    var dx = x - startX;
+    var dy = y - startY;
+    if (!dragLocked) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) {
+        return;
+      }
+      if (Math.abs(dy) > Math.abs(dx)) {
+        dragVertical = true;
+        return;
+      }
+      dragLocked = true;
+    }
+    if (evt && evt.preventDefault) {
+      evt.preventDefault();
+    }
+    lastDx = dx;
+    var effectiveDx = dx;
+    if ((currentSlide === 0 && dx > 0) || (currentSlide === SLIDE_COUNT - 1 && dx < 0)) {
+      effectiveDx = dx * 0.32;
+    }
+    setTrackX(-currentSlide * slideW + effectiveDx, false);
+  }
+
+  function endDrag() {
+    if (!dragActive) {
+      return;
+    }
+    dragActive = false;
+    if (!dragLocked) {
+      return;
+    }
+    var elapsed = Math.max(1, (new Date().getTime()) - startTime);
+    var velocity = Math.abs(lastDx) / elapsed;
+    var threshold = Math.min(45, Math.round(slideW * 0.14));
+    var target = currentSlide;
+
+    if (Math.abs(lastDx) >= threshold || (Math.abs(lastDx) >= 18 && velocity >= 0.35)) {
+      if (lastDx < 0 && currentSlide < SLIDE_COUNT - 1) {
+        target = currentSlide + 1;
+      } else if (lastDx > 0 && currentSlide > 0) {
+        target = currentSlide - 1;
+      }
+    }
+    goToSlide(target, true);
+  }
+
+  viewportEl.addEventListener("touchstart", function (e) {
+    if (!e.touches || e.touches.length !== 1) {
+      return;
+    }
+    if (isControlTarget(e.target)) {
+      return;
+    }
+    beginDrag(e.touches[0].clientX, e.touches[0].clientY);
+  }, false);
+
+  viewportEl.addEventListener("touchmove", function (e) {
+    if (!e.touches || e.touches.length !== 1) {
+      return;
+    }
+    moveDrag(e.touches[0].clientX, e.touches[0].clientY, e);
+  }, false);
+
+  viewportEl.addEventListener("touchend", function () {
+    endDrag();
+  }, false);
+
+  viewportEl.addEventListener("touchcancel", function () {
+    endDrag();
+  }, false);
+
+  viewportEl.addEventListener("mousedown", function (e) {
+    if (e.button !== 0 || isControlTarget(e.target)) {
+      return;
+    }
+    beginDrag(e.clientX, e.clientY);
+  }, false);
+
+  window.addEventListener("mousemove", function (e) {
+    if (!dragActive) {
+      return;
+    }
+    moveDrag(e.clientX, e.clientY, e);
+  }, false);
+
+  window.addEventListener("mouseup", function () {
+    if (dragActive) {
+      endDrag();
+    }
+  }, false);
+
+  /* Click delegation for A/B/C switchers and Refresh triggers */
+  viewportEl.addEventListener("click", function (e) {
+    var el = e.target;
+    while (el && el !== viewportEl) {
+      if (el.getAttribute) {
+        var goAttr = el.getAttribute("data-go");
+        if (goAttr !== null) {
+          goToSlide(parseInt(goAttr, 10), true);
+          return;
+        }
+        if (el.getAttribute("data-refresh") !== null) {
+          loadQuota(true);
+          return;
+        }
+      }
+      el = el.parentNode;
+    }
+  }, false);
+
+  /* Keyboard shortcuts for desktop preview & testing */
+  document.addEventListener("keydown", function (e) {
+    var code = e.keyCode || e.which;
+    if (code === 37) {
+      goToSlide(currentSlide - 1, true);
+    } else if (code === 39) {
+      goToSlide(currentSlide + 1, true);
+    } else if (code === 49) {
+      goToSlide(0, true);
+    } else if (code === 50) {
+      goToSlide(1, true);
+    } else if (code === 51) {
+      goToSlide(2, true);
+    } else if (code === 82) {
+      loadQuota(true);
+    }
+  }, false);
+
+  /* ===================================================================
+     DATA EXTRACTION & NORMALIZATION FROM /api/quota
+     =================================================================== */
+  function findAgyGroup(groups, keyword, fallbackIdx) {
+    var i, g, nm;
+    if (groups && groups.length) {
+      for (i = 0; i < groups.length; i++) {
+        g = groups[i];
+        nm = (g && g.name ? String(g.name) : "").toLowerCase();
+        if (nm.indexOf(keyword) >= 0) {
+          return g;
+        }
+      }
+      if (groups[fallbackIdx]) {
+        return groups[fallbackIdx];
+      }
+    }
+    return null;
+  }
+
+  function findBucket(group, winKey, fallbackIdx) {
+    var i, b, w;
+    if (group && group.buckets && group.buckets.length) {
+      for (i = 0; i < group.buckets.length; i++) {
+        b = group.buckets[i];
+        w = (b && b.window ? String(b.window) : "").toLowerCase();
+        if (w.indexOf(winKey) >= 0) {
+          return b;
+        }
+      }
+      if (group.buckets[fallbackIdx]) {
+        return group.buckets[fallbackIdx];
+      }
+    }
+    return { remaining_pct: null, reset_time: "" };
+  }
+
+  function findOcWindow(windows, key, fallbackIdx) {
+    var i, w, nm;
+    if (windows && windows.length) {
+      for (i = 0; i < windows.length; i++) {
+        w = windows[i];
+        nm = (w && w.name ? String(w.name) : "").toLowerCase();
+        if (nm.indexOf(key) >= 0) {
+          return w;
+        }
+      }
+      if (windows[fallbackIdx]) {
+        return windows[fallbackIdx];
+      }
+    }
+    return { remaining: null, resets_at: "" };
+  }
+
+  function normalizePayload(data) {
+    var agy = (data && data.agy) ? data.agy : { ok: false, groups: [] };
+    var magpie = (data && data.magpie) ? data.magpie : { ok: false, opencode_go: null };
+    var usage = (data && data.usage_today) ? data.usage_today : { ok: false, summary: null, top_models: [], hourly: [] };
+
+    var gemGrp = findAgyGroup(agy.groups, "gemini", 0);
+    var clGrp = findAgyGroup(agy.groups, "claude", 1);
+
+    var gemWk = findBucket(gemGrp, "week", 0);
+    var gem5h = findBucket(gemGrp, "5h", 1);
+    var clWk = findBucket(clGrp, "week", 0);
+    var cl5h = findBucket(clGrp, "5h", 1);
+
+    var ocWins = (magpie.opencode_go && magpie.opencode_go.windows) ? magpie.opencode_go.windows : [];
+    var oc5h = findOcWindow(ocWins, "5", 0);
+    var oc7d = findOcWindow(ocWins, "7", 1);
+    var ocMo = findOcWindow(ocWins, "month", 2);
+
+    var q = {
+      agyOk: !!agy.ok,
+      ocOk: !!(magpie.ok && magpie.opencode_go),
+      usageOk: !!(usage.ok && usage.summary),
+      gemWkPct: clampPct(gemWk.remaining_pct),
+      gemWkRst: gemWk.reset_time || "",
+      gem5hPct: clampPct(gem5h.remaining_pct),
+      gem5hRst: gem5h.reset_time || "",
+      clWkPct: clampPct(clWk.remaining_pct),
+      clWkRst: clWk.reset_time || "",
+      cl5hPct: clampPct(cl5h.remaining_pct),
+      cl5hRst: cl5h.reset_time || "",
+      oc5hPct: clampPct(oc5h.remaining),
+      oc5hRst: oc5h.resets_at || "",
+      oc7dPct: clampPct(oc7d.remaining),
+      oc7dRst: oc7d.resets_at || "",
+      ocMoPct: clampPct(ocMo.remaining),
+      ocMoRst: ocMo.resets_at || "",
+      summary: usage.summary || null,
+      topModels: usage.top_models || [],
+      hourly: usage.hourly || [],
+      timeShort: fmtShortTime(data && data.fetched_at_local)
+    };
+
+    /* Compute real lowest watermark across all valid windows */
+    var candidates = [
+      { label: "Gemini 周", pct: q.gemWkPct, rst: q.gemWkRst, isInt: false },
+      { label: "Gemini 5h", pct: q.gem5hPct, rst: q.gem5hRst, isInt: false },
+      { label: "Claude/GPT 周", pct: q.clWkPct, rst: q.clWkRst, isInt: false },
+      { label: "Claude/GPT 5h", pct: q.cl5hPct, rst: q.cl5hRst, isInt: false },
+      { label: "OpenCode Go 5h", pct: q.oc5hPct, rst: q.oc5hRst, isInt: true },
+      { label: "OpenCode Go 7d", pct: q.oc7dPct, rst: q.oc7dRst, isInt: true },
+      { label: "OpenCode Go 月", pct: q.ocMoPct, rst: q.ocMoRst, isInt: true }
+    ];
+    var lowest = null;
+    var i, c;
+    for (i = 0; i < candidates.length; i++) {
+      c = candidates[i];
+      if (c.pct !== null) {
+        if (lowest === null || c.pct < lowest.pct) {
+          lowest = c;
+        }
+      }
+    }
+    q.lowest = lowest;
+
+    /* Compute hourly peak */
+    var maxCost = 0;
+    var peakHour = 0;
+    var hItem;
+    for (i = 0; i < q.hourly.length; i++) {
+      hItem = q.hourly[i];
+      if (hItem && typeof hItem.cost === "number" && hItem.cost > maxCost) {
+        maxCost = hItem.cost;
+        peakHour = typeof hItem.hour === "number" ? hItem.hour : i;
+      }
+    }
+    q.maxCost = maxCost;
+    q.peakHour = peakHour;
+    return q;
+  }
+
+  /* ===================================================================
+     SHARED RENDER HELPERS (Louver Bars & 24H Stacked Bars)
+     =================================================================== */
+  function buildSegBarHtml(pct, colorCls) {
+    var totalSegs = 14;
+    var lit = (pct !== null) ? Math.round((pct / 100) * totalSegs) : 0;
+    var html = "";
+    var s;
+    for (s = 0; s < totalSegs; s++) {
+      html += '<span class="a-seg' + (s < lit ? (" " + colorCls) : "") + '"></span>';
+    }
+    return html;
+  }
+
+  function renderStackedBars(containerId, colCls, stackCls, segCls, emptyCls, maxPx, colors, hourly, maxCost) {
+    var box = byId(containerId);
+    if (!box) {
+      return;
+    }
+    var out = "";
+    var h, item, segs, total, totalH, activeIdx, k, a, idx, usedH, px, parts;
+    for (h = 0; h < 24; h++) {
+      item = (hourly && hourly[h]) ? hourly[h] : null;
+      segs = (item && item.segs && item.segs.length >= 4) ? item.segs : [0, 0, 0, 0];
+      total = (item && typeof item.cost === "number") ? item.cost : (segs[0] + segs[1] + segs[2] + segs[3]);
+      out += '<div class="' + colCls + '">';
+      if (!maxCost || maxCost <= 0 || total <= 0.0005) {
+        out += '<div class="' + emptyCls + '"></div>';
+      } else {
+        totalH = Math.max(3, Math.round((total / maxCost) * maxPx));
+        activeIdx = [];
+        for (k = 3; k >= 0; k--) {
+          if (segs[k] > 0.0005) {
+            activeIdx.push(k);
+          }
+        }
+        if (activeIdx.length === 0) {
+          activeIdx.push(3);
+        }
+        parts = [];
+        usedH = 0;
+        for (a = 0; a < activeIdx.length; a++) {
+          idx = activeIdx[a];
+          if (a === activeIdx.length - 1) {
+            px = Math.max(1, totalH - usedH);
+          } else {
+            px = Math.max(1, Math.round((segs[idx] / total) * totalH));
+            if (usedH + px >= totalH) {
+              px = Math.max(1, totalH - usedH - (activeIdx.length - 1 - a));
+            }
+          }
+          usedH += px;
+          parts.push('<span class="' + segCls + '" style="height:' + px + 'px;background:' + colors[idx] + ';"></span>');
+        }
+        out += '<div class="' + stackCls + '">' + parts.join("") + '</div>';
+      }
+      out += '</div>';
+    }
+    box.innerHTML = out;
+  }
+
+  function fmtYAxisDollar(val) {
+    if (val <= 0) {
+      return "$0";
+    }
+    if (val >= 10) {
+      return "$" + Math.round(val);
+    }
+    return "$" + val.toFixed(1);
+  }
+
+  /* ===================================================================
+     RENDER SLIDE A (BRAUN TELEMETRY INSTRUMENT)
+     =================================================================== */
+  function renderSlideA(q) {
+    byId("a-agy-tag").innerHTML = q.agyOk ? "REMAIN / RST" : "OFFLINE";
+    byId("a-oc-tag").innerHTML = q.ocOk ? "LOW WATERMARK" : "OFFLINE";
+
+    /* Gemini Weekly */
+    var gwEl = byId("a-gem-wk-pct");
+    if (q.gemWkPct !== null) {
+      gwEl.innerHTML = (q.gemWkPct >= 99.95 ? "100" : q.gemWkPct.toFixed(1)) + "<span>%</span>";
+      gwEl.className = "a-big-pct a-mono" + (q.gemWkPct <= 30 ? " is-alert" : "");
+    } else {
+      gwEl.innerHTML = "--<span>%</span>";
+      gwEl.className = "a-big-pct a-mono";
+    }
+    byId("a-gem-wk-rst").innerHTML = "RST " + escapeHtml(formatCountdown(q.gemWkRst, q.gemWkPct, "READY"));
+    byId("a-gem-wk-seg").innerHTML = buildSegBarHtml(q.gemWkPct, (q.gemWkPct !== null && q.gemWkPct <= 30) ? "on-orange" : "on-ivory");
+
+    /* Gemini 5h */
+    byId("a-gem-5h-val").innerHTML = escapeHtml(fmtPct1(q.gem5hPct)) + "<em>" + escapeHtml(formatCountdown(q.gem5hRst, q.gem5hPct, "RDY")) + "</em>";
+    byId("a-gem-5h-seg").innerHTML = buildSegBarHtml(q.gem5hPct, (q.gem5hPct !== null && q.gem5hPct <= 30) ? "on-orange" : "on-ochre");
+
+    /* Claude/GPT Weekly + 5h */
+    var cl5Cls = (q.cl5hPct !== null && q.cl5hPct <= 30) ? "a-pill-warn" : "a-pill-ok";
+    var cl5Txt = (q.cl5hPct !== null) ? (q.cl5hPct >= 99.95 ? "100%" : q.cl5hPct.toFixed(0) + "%") : "--";
+    byId("a-cl-val").innerHTML =
+      escapeHtml(fmtPct1(q.clWkPct)) +
+      "<em>" + escapeHtml(formatCountdown(q.clWkRst, q.clWkPct, "RDY")) + "</em>" +
+      ' · <span class="' + cl5Cls + '">5H ' + escapeHtml(cl5Txt) + '</span>';
+    byId("a-cl-seg").innerHTML = buildSegBarHtml(q.clWkPct, (q.clWkPct !== null && q.clWkPct <= 30) ? "on-orange" : "on-green");
+
+    /* OpenCode Go Month (Primary) + 5h/7d */
+    var moAlert = (q.ocMoPct !== null && q.ocMoPct <= 40);
+    var ocMoEl = byId("a-oc-mo-pct");
+    ocMoEl.innerHTML = (q.ocMoPct !== null ? Math.round(q.ocMoPct) : "--") + "<span>%</span>";
+    ocMoEl.className = "a-big-pct a-mono" + (moAlert ? " is-alert" : "");
+    byId("a-oc-mo-lbl").className = "a-dial-name" + (moAlert ? " is-alert" : "");
+    byId("a-oc-mo-rst").innerHTML = "RST " + escapeHtml(formatCountdown(q.ocMoRst, q.ocMoPct, "READY"));
+    byId("a-oc-mo-seg").innerHTML = buildSegBarHtml(q.ocMoPct, moAlert ? "on-orange" : "on-ivory");
+
+    byId("a-oc-5h-val").innerHTML = escapeHtml(fmtPctInt(q.oc5hPct)) + "<span>" + escapeHtml(formatCountdown(q.oc5hRst, q.oc5hPct, "RDY")) + "</span>";
+    var oc5Bar = byId("a-oc-5h-bar");
+    oc5Bar.style.width = (q.oc5hPct !== null ? q.oc5hPct : 0) + "%";
+    oc5Bar.className = "a-mini-bar-fill" + (q.oc5hPct !== null && q.oc5hPct <= 30 ? " is-alert" : "");
+
+    byId("a-oc-7d-val").innerHTML = escapeHtml(fmtPctInt(q.oc7dPct)) + "<span>" + escapeHtml(formatCountdown(q.oc7dRst, q.oc7dPct, "RDY")) + "</span>";
+    var oc7Bar = byId("a-oc-7d-bar");
+    oc7Bar.style.width = (q.oc7dPct !== null ? q.oc7dPct : 0) + "%";
+    oc7Bar.className = "a-mini-bar-fill" + (q.oc7dPct !== null && q.oc7dPct <= 30 ? " is-alert" : "");
+
+    /* Spend & Cache */
+    var s = q.summary;
+    if (s) {
+      byId("a-spend").innerHTML = '<span class="a-cur">$</span>' + escapeHtml(fmtUsdNum(s.cost_usd, s.cost_str));
+      byId("a-spend-sub").innerHTML = "<b>" + escapeHtml(s.total_tokens_str || "--") + "</b> TOK · <b>" + escapeHtml(fmtCommaInt(s.calls)) + "</b> CALLS";
+      var ch = (typeof s.cache_hit_pct === "number" && !isNaN(s.cache_hit_pct)) ? s.cache_hit_pct : null;
+      byId("a-cache-big").innerHTML = (ch !== null ? ch.toFixed(1) : "--") + "<span>%</span>";
+      byId("a-cache-exact").innerHTML = "EXACT " + (ch !== null ? ch.toFixed(2) + "%" : "--");
+      byId("a-cache-bar").style.width = (ch !== null ? Math.max(0, Math.min(100, ch)) : 0) + "%";
+    } else {
+      byId("a-spend").innerHTML = '<span class="a-cur">$</span>--';
+      byId("a-spend-sub").innerHTML = "<b>--</b> TOK · <b>--</b> CALLS";
+      byId("a-cache-big").innerHTML = "--<span>%</span>";
+      byId("a-cache-exact").innerHTML = "EXACT --";
+      byId("a-cache-bar").style.width = "0%";
+    }
+
+    /* 24H Histogram */
+    byId("a-peak").innerHTML = q.maxCost > 0
+      ? ("PEAK $" + q.maxCost.toFixed(2) + " @ " + pad2(q.peakHour) + "H")
+      : "NO ACTIVITY";
+    byId("a-ytick-top").innerHTML = fmtYAxisDollar(q.maxCost);
+    byId("a-ytick-mid").innerHTML = fmtYAxisDollar(q.maxCost / 2);
+
+    renderStackedBars("bars-a", "a-bcol", "a-bstack", "a-bseg", "a-bempty", 74, [
+      "#FF4F00", "#DDD6C3", "#C89643", "#5A574E"
+    ], q.hourly, q.maxCost);
+
+    /* Top 3 Models */
+    var mColors = ["#FF4F00", "#DDD6C3", "#C89643"];
+    var mHtml = "";
+    var i, m;
+    if (q.topModels.length === 0) {
+      mHtml = '<div class="a-mrow"><span class="a-mname a-mono" style="color:#7D796E;">今日暂无模型消耗</span></div>';
+    } else {
+      for (i = 0; i < Math.min(3, q.topModels.length); i++) {
+        m = q.topModels[i];
+        mHtml +=
+          '<div class="a-mrow">' +
+            '<span class="a-mswatch" style="background-color:' + mColors[i] + ';"></span>' +
+            '<span class="a-mname a-mono">' + escapeHtml(m.model) + '</span>' +
+            '<span class="a-mcost a-mono">' + escapeHtml(m.cost_str || ("$" + fmtUsdNum(m.cost_usd))) + '</span>' +
+            '<span class="a-mpct a-mono">' + escapeHtml(typeof m.pct === "number" ? m.pct.toFixed(1) + "%" : "--") + '</span>' +
+          '</div>';
+      }
+    }
+    byId("a-models").innerHTML = mHtml;
+  }
+
+  /* ===================================================================
+     RENDER SLIDE B (PURE iOS 6.1.3 SKEUOMORPHIC NATIVE)
+     =================================================================== */
+  function gelClass(pct, defaultCls) {
+    if (pct === null) {
+      return defaultCls;
+    }
+    if (pct < 15) {
+      return "gel-red";
+    }
+    if (pct <= 40) {
+      return "gel-amber";
+    }
+    return defaultCls;
+  }
+
+  function renderSlideB(q) {
+    byId("b-agy-tag").innerHTML = q.agyOk ? "剩余电量" : "离线";
+    byId("b-oc-tag").innerHTML = q.ocOk ? "套餐槽" : "离线";
+
+    /* Antigravity Tubes */
+    byId("b-gem-wk-rst").innerHTML = escapeHtml(formatCountdown(q.gemWkRst, q.gemWkPct, "就绪"));
+    var bGwPct = byId("b-gem-wk-pct");
+    bGwPct.innerHTML = escapeHtml(fmtPct1(q.gemWkPct));
+    bGwPct.className = "b-tube-pct" + (q.gemWkPct !== null && q.gemWkPct <= 35 ? " is-warn" : "");
+    var bGwGel = byId("b-gem-wk-gel");
+    bGwGel.style.width = (q.gemWkPct !== null ? q.gemWkPct : 0) + "%";
+    bGwGel.className = "b-gel " + gelClass(q.gemWkPct, "gel-emerald");
+
+    byId("b-gem-5h-rst").innerHTML = escapeHtml(formatCountdown(q.gem5hRst, q.gem5hPct, "就绪"));
+    var bG5Pct = byId("b-gem-5h-pct");
+    bG5Pct.innerHTML = escapeHtml(fmtPct1(q.gem5hPct));
+    bG5Pct.className = "b-tube-pct" + (q.gem5hPct !== null && q.gem5hPct <= 35 ? " is-warn" : "");
+    var bG5Gel = byId("b-gem-5h-gel");
+    bG5Gel.style.width = (q.gem5hPct !== null ? q.gem5hPct : 0) + "%";
+    bG5Gel.className = "b-gel " + gelClass(q.gem5hPct, "gel-emerald");
+
+    byId("b-cl-wk-rst").innerHTML = escapeHtml(formatCountdown(q.clWkRst, q.clWkPct, "就绪"));
+    var bCwPct = byId("b-cl-wk-pct");
+    bCwPct.innerHTML = escapeHtml(fmtPct1(q.clWkPct));
+    bCwPct.className = "b-tube-pct" + (q.clWkPct !== null && q.clWkPct <= 35 ? " is-warn" : "");
+    var bCwGel = byId("b-cl-wk-gel");
+    bCwGel.style.width = (q.clWkPct !== null ? q.clWkPct : 0) + "%";
+    bCwGel.className = "b-gel " + gelClass(q.clWkPct, "gel-aqua");
+
+    var cl5Badge = byId("b-cl-5h-badge");
+    if (q.cl5hPct !== null && q.cl5hPct >= 99.95) {
+      cl5Badge.innerHTML = "100% FULL";
+      cl5Badge.className = "b-badge-ok";
+    } else if (q.cl5hPct !== null) {
+      cl5Badge.innerHTML = escapeHtml(q.cl5hPct.toFixed(1) + "% · " + formatCountdown(q.cl5hRst, q.cl5hPct, "就绪"));
+      cl5Badge.className = "b-badge-ok" + (q.cl5hPct <= 35 ? " is-warn" : "");
+    } else {
+      cl5Badge.innerHTML = "--";
+      cl5Badge.className = "b-badge-ok";
+    }
+
+    /* OpenCode Go Well */
+    byId("b-oc-mo-rst").innerHTML = escapeHtml(formatCountdown(q.ocMoRst, q.ocMoPct, "就绪"));
+    var bMoPct = byId("b-oc-mo-pct");
+    bMoPct.innerHTML = escapeHtml(fmtPctInt(q.ocMoPct));
+    bMoPct.className = "b-tube-pct" + (q.ocMoPct !== null && q.ocMoPct <= 40 ? " is-warn" : "");
+    var bMoGel = byId("b-oc-mo-gel");
+    bMoGel.style.width = (q.ocMoPct !== null ? q.ocMoPct : 0) + "%";
+    bMoGel.className = "b-gel " + gelClass(q.ocMoPct, "gel-emerald");
+
+    byId("b-oc-5h-lbl").innerHTML = "5h · " + escapeHtml(formatCountdown(q.oc5hRst, q.oc5hPct, "就绪"));
+    var b5v = byId("b-oc-5h-pct");
+    b5v.innerHTML = escapeHtml(fmtPctInt(q.oc5hPct));
+    b5v.className = "b-cell-v" + (q.oc5hPct !== null && q.oc5hPct <= 35 ? " is-warn" : "");
+    var b5g = byId("b-oc-5h-gel");
+    b5g.style.width = (q.oc5hPct !== null ? q.oc5hPct : 0) + "%";
+    b5g.className = "b-gel " + gelClass(q.oc5hPct, "gel-emerald");
+
+    byId("b-oc-7d-lbl").innerHTML = "7d · " + escapeHtml(formatCountdown(q.oc7dRst, q.oc7dPct, "就绪"));
+    var b7v = byId("b-oc-7d-pct");
+    b7v.innerHTML = escapeHtml(fmtPctInt(q.oc7dPct));
+    b7v.className = "b-cell-v" + (q.oc7dPct !== null && q.oc7dPct <= 35 ? " is-warn" : "");
+    var b7g = byId("b-oc-7d-gel");
+    b7g.style.width = (q.oc7dPct !== null ? q.oc7dPct : 0) + "%";
+    b7g.className = "b-gel " + gelClass(q.oc7dPct, "gel-emerald");
+
+    /* Ledger Top */
+    var s = q.summary;
+    if (s) {
+      byId("b-spend").innerHTML = "$" + escapeHtml(fmtUsdNum(s.cost_usd, s.cost_str));
+      var ch = (typeof s.cache_hit_pct === "number" && !isNaN(s.cache_hit_pct)) ? s.cache_hit_pct.toFixed(2) + "%" : "--";
+      byId("b-cache").innerHTML = "缓存 " + escapeHtml(ch);
+      byId("b-stats").innerHTML = escapeHtml(s.total_tokens_str || "--") + " Token · " + escapeHtml(s.calls) + "次";
+    } else {
+      byId("b-spend").innerHTML = "$--";
+      byId("b-cache").innerHTML = "缓存 --";
+      byId("b-stats").innerHTML = "-- Token · --次";
+    }
+
+    /* Stocks Chart */
+    byId("b-peak").innerHTML = "MAX $" + q.maxCost.toFixed(2);
+    renderStackedBars("bars-b", "b-bcol", "b-bstack", "b-bseg", "b-bempty", 52, [
+      "-webkit-linear-gradient(left,#7bcaff,#2680db)",
+      "-webkit-linear-gradient(left,#ffd06d,#db7c12)",
+      "-webkit-linear-gradient(left,#74ed92,#23a349)",
+      "#52667a"
+    ], q.hourly, q.maxCost);
+
+    /* Grooved Model Rows */
+    var dotGrads = [
+      "background:-webkit-linear-gradient(top,#7bcaff,#1d74d1);background:linear-gradient(to bottom,#7bcaff,#1d74d1);",
+      "background:-webkit-linear-gradient(top,#ffd06d,#d9780c);background:linear-gradient(to bottom,#ffd06d,#d9780c);",
+      "background:-webkit-linear-gradient(top,#74ed92,#1f9e44);background:linear-gradient(to bottom,#74ed92,#1f9e44);"
+    ];
+    var mHtml = "";
+    var i, m;
+    if (q.topModels.length === 0) {
+      mHtml = '<div class="b-mrow"><span class="b-mname" style="width:200px;color:#838e9c;">今日暂无模型消耗</span></div>';
+    } else {
+      for (i = 0; i < Math.min(3, q.topModels.length); i++) {
+        m = q.topModels[i];
+        mHtml +=
+          '<div class="b-mrow">' +
+            '<span class="b-mdot" style="' + dotGrads[i] + '"></span>' +
+            '<span class="b-mname">' + escapeHtml(m.model) + '</span>' +
+            '<span class="b-mcost">' + escapeHtml(m.cost_str || ("$" + fmtUsdNum(m.cost_usd))) + '</span>' +
+            '<span class="b-mpill">' + escapeHtml(typeof m.pct === "number" ? m.pct.toFixed(1) + "%" : "--") + '</span>' +
+          '</div>';
+      }
+    }
+    byId("b-models").innerHTML = mHtml;
+  }
+
+  /* ===================================================================
+     RENDER SLIDE C (SWISS GRID / BLOOMBERG MINIMAL DIGITAL WALL)
+     =================================================================== */
+  function setSwissRow(rstId, valId, barId, pct, rstIso, isInt, defaultBarCls) {
+    var rstEl = byId(rstId);
+    var valEl = byId(valId);
+    var barEl = byId(barId);
+    var isLow = (pct !== null && pct <= 40);
+    var isFull = (pct !== null && pct >= 99.95);
+
+    rstEl.innerHTML = escapeHtml(formatCountdown(rstIso, pct, "READY"));
+    valEl.innerHTML = escapeHtml(isInt ? fmtPctInt(pct) : fmtPct1(pct));
+    valEl.className = "c-tval c-mono" + (isLow ? " is-amber" : (isFull ? " is-lime" : ""));
+
+    barEl.style.width = (pct !== null ? pct : 0) + "%";
+    barEl.className = "c-hairfill" + (isLow ? " is-amber" : (isFull ? " is-lime" : (defaultBarCls ? (" " + defaultBarCls) : "")));
+  }
+
+  function renderSlideC(q) {
+    byId("c-agy-tag").innerHTML = q.agyOk ? "REMAIN" : "OFFLINE";
+    byId("c-oc-tag").innerHTML = q.ocOk ? "PLAN" : "OFFLINE";
+
+    /* Top-Left Hero Spend & KPIs */
+    var s = q.summary;
+    if (s) {
+      byId("c-spend").innerHTML = '<span class="c-sym">$</span>' + escapeHtml(fmtUsdNum(s.cost_usd, s.cost_str));
+      byId("c-tok").innerHTML = escapeHtml(s.total_tokens_str || "--");
+      byId("c-calls").innerHTML = escapeHtml(fmtCommaInt(s.calls));
+      byId("c-cache").innerHTML = (typeof s.cache_hit_pct === "number" && !isNaN(s.cache_hit_pct)) ? s.cache_hit_pct.toFixed(2) + "%" : "--%";
+    } else {
+      byId("c-spend").innerHTML = '<span class="c-sym">$</span>--';
+      byId("c-tok").innerHTML = "--";
+      byId("c-calls").innerHTML = "--";
+      byId("c-cache").innerHTML = "--%";
+    }
+
+    /* Dynamic Lowest Watermark */
+    if (q.lowest) {
+      var lowTxt = q.lowest.isInt ? String(Math.round(q.lowest.pct)) : (q.lowest.pct >= 99.95 ? "100" : q.lowest.pct.toFixed(1));
+      byId("c-low-num").innerHTML = escapeHtml(lowTxt) + "<span>%</span>";
+      byId("c-low-sub").innerHTML =
+        escapeHtml(q.lowest.label) + ' · <span class="c-mono">' +
+        escapeHtml(formatCountdown(q.lowest.rst, q.lowest.pct, "READY")) + '</span>';
+      byId("c-low-bar").style.width = q.lowest.pct + "%";
+    } else {
+      byId("c-low-num").innerHTML = "--<span>%</span>";
+      byId("c-low-sub").innerHTML = "无可用额度数据";
+      byId("c-low-bar").style.width = "0%";
+    }
+
+    /* Bottom-Left 24H Profile */
+    byId("c-peak").innerHTML = "MAX $" + q.maxCost.toFixed(2);
+    renderStackedBars("bars-c", "c-bcol", "c-bstack", "c-bseg", "c-bempty", 70, [
+      "#FFFFFF", "#F5A623", "#7A7A7A", "#3D3D3D"
+    ], q.hourly, q.maxCost);
+
+    /* Right Swiss Table */
+    setSwissRow("c-gem-wk-rst", "c-gem-wk-val", "c-gem-wk-bar", q.gemWkPct, q.gemWkRst, false, "");
+    setSwissRow("c-gem-5h-rst", "c-gem-5h-val", "c-gem-5h-bar", q.gem5hPct, q.gem5hRst, false, "");
+    setSwissRow("c-cl-wk-rst", "c-cl-wk-val", "c-cl-wk-bar", q.clWkPct, q.clWkRst, false, "is-muted");
+    setSwissRow("c-cl-5h-rst", "c-cl-5h-val", "c-cl-5h-bar", q.cl5hPct, q.cl5hRst, false, "is-lime");
+
+    setSwissRow("c-oc-5h-rst", "c-oc-5h-val", "c-oc-5h-bar", q.oc5hPct, q.oc5hRst, true, "");
+    setSwissRow("c-oc-7d-rst", "c-oc-7d-val", "c-oc-7d-bar", q.oc7dPct, q.oc7dRst, true, "");
+    setSwissRow("c-oc-mo-rst", "c-oc-mo-val", "c-oc-mo-bar", q.ocMoPct, q.ocMoRst, true, "");
+    byId("c-oc-mo-lbl").className = "c-tlbl" + (q.ocMoPct !== null && q.ocMoPct <= 40 ? " is-amber" : "");
+
+    /* Top 3 Models */
+    var sqColors = ["#FFFFFF", "#F5A623", "#7A7A7A"];
+    var mHtml = "";
+    var i, m;
+    if (q.topModels.length === 0) {
+      mHtml = '<div class="c-mrow"><div class="c-tline"><span class="c-mname c-mono" style="width:180px;color:#666666;">NO MODEL USAGE</span></div></div>';
+    } else {
+      for (i = 0; i < Math.min(3, q.topModels.length); i++) {
+        m = q.topModels[i];
+        mHtml +=
+          '<div class="c-mrow"><div class="c-tline">' +
+            '<span class="c-mmark" style="background-color:' + sqColors[i] + ';"></span>' +
+            '<span class="c-mname c-mono">' + escapeHtml(m.model) + '</span>' +
+            '<span class="c-mcost c-mono">' + escapeHtml(m.cost_str || ("$" + fmtUsdNum(m.cost_usd))) + '</span>' +
+            '<span class="c-mpct c-mono">' + escapeHtml(typeof m.pct === "number" ? m.pct.toFixed(1) + "%" : "--") + '</span>' +
+          '</div></div>';
+      }
+    }
+    byId("c-models").innerHTML = mHtml;
+  }
+
+  /* ===================================================================
+     STATUS INDICATORS & SHARED 60S XHR POLLING CONTROLLER
+     =================================================================== */
+  function setGlobalStatus(state, timeText, isDemo) {
+    var aLed = byId("a-led");
+    var bLed = byId("b-led");
+    var cLed = byId("c-led");
+    var suffix = (state === "err") ? " led-err" : ((state === "warn") ? " led-warn" : "");
+
+    aLed.className = "a-led" + suffix;
+    bLed.className = "b-jewel" + suffix;
+    cLed.className = "c-live-sq" + suffix;
+
+    if (timeText) {
+      var demoPrefix = isDemo ? "DEMO " : "";
+      var aPrefix = isDemo ? "DEMO " : (state === "err" ? "ERR " : "LIVE ");
+      byId("a-time").innerHTML = aPrefix + escapeHtml(timeText);
+      byId("b-time").innerHTML = demoPrefix + escapeHtml(timeText);
+      byId("c-time").innerHTML = demoPrefix + escapeHtml(timeText);
+    }
+  }
+
+  function setLoadingState(loading) {
+    isLoading = loading;
+    byId("a-sync-lbl").innerHTML = loading ? "..." : "SYNC";
+    byId("b-refresh").innerHTML = loading ? "..." : "Refresh";
+  }
+
+  function loadQuota(force) {
+    if (isLoading) {
+      return;
+    }
+    setLoadingState(true);
+
+    var xhr = new XMLHttpRequest();
+    var url = "/api/quota?_t=" + (new Date().getTime()) + (force ? "&force=1" : "");
+    xhr.open("GET", url, true);
+    xhr.timeout = 18000;
+
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) {
+        return;
+      }
+      setLoadingState(false);
+      if (xhr.status === 200) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          var q = normalizePayload(data);
+          renderSlideA(q);
+          renderSlideB(q);
+          renderSlideC(q);
+          var allOk = q.agyOk && q.ocOk && q.usageOk;
+          setGlobalStatus(allOk ? "ok" : "warn", q.timeShort, !!data.demo);
+        } catch (e) {
+          setGlobalStatus("err", "PARSE");
+        }
+      } else {
+        setGlobalStatus("err", "HTTP" + xhr.status);
+      }
+    };
+
+    xhr.ontimeout = function () {
+      setLoadingState(false);
+      setGlobalStatus("err", "TMOUT");
+    };
+
+    xhr.onerror = function () {
+      setLoadingState(false);
+      setGlobalStatus("err", "OFFLINE");
+    };
+
+    xhr.send(null);
+  }
+
+  window.loadQuota = loadQuota;
+
+  /* Restore last visited slide from localStorage */
+  try {
+    var saved = window.localStorage.getItem("iqm_slide");
+    if (saved !== null) {
+      var parsed = parseInt(saved, 10);
+      if (!isNaN(parsed) && parsed >= 0 && parsed < SLIDE_COUNT) {
+        currentSlide = parsed;
+      }
+    }
+  } catch (e) {}
+
+  layoutSlides();
+  updateSwitcherIndicators();
+
+  window.addEventListener("resize", layoutSlides, false);
+  window.addEventListener("orientationchange", function () {
+    setTimeout(layoutSlides, 120);
+  }, false);
+
+  loadQuota(false);
+  pollTimer = setInterval(function () {
+    loadQuota(false);
+  }, POLL_MS);
+})();
+</script>
+</body>
+</html>
